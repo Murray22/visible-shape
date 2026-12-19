@@ -1,0 +1,15 @@
+targets (thinned full-view, ball a < 2L/3): 9576 ; donors (thinned in-play defending frames with polygon and ball xy, all matches): 59461
+donors within 3 m: quantiles 5/25/50/75/95 [133 218 298 346 380] ; share of targets with < 20 donors: 0.0003 ; < 50: 0.0025
+donors within 5 m: quantiles 5/25/50/75/95 [ 373  598  810  944 1023] ; share of targets with < 20 donors: 0.0000 ; < 50: 0.0000
+donors within 10 m: quantiles 5/25/50/75/95 [1492 2304 3014 3550 3884] ; share of targets with < 20 donors: 0.0000 ; < 50: 0.0000
+distance (m) to 20th nearest donor: quantiles [0.61 0.7  0.78 0.91 1.2 ] ; max 4.02
+distance (m) to 50th nearest donor: quantiles [1.02 1.12 1.23 1.43 1.86] ; max 4.97
+distinct donor matches among the 50 nearest: quantiles [16. 17. 17. 18. 19.] (of 19 possible)
+
+By target cell: n targets | median donors within 5 m | median distance to 50th nearest | share with < 20 donors within 10 m
+own third/left 1256 682 1.33 0.0000
+own third/central 812 396 1.76 0.0000
+own third/right 1345 690 1.30 0.0000
+middle third/left 2159 933 1.15 0.0000
+middle third/central 1901 812 1.26 0.0000
+middle third/right 2103 937 1.14 0.0000

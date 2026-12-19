@@ -1,0 +1,12 @@
+first ('2024-11-23T06:00:00Z', 1874553, 5) last ('2025-05-17T09:35:00Z', 2017461, 1)
+rounds [1, 5, 6, 7, 9, 11, 13, 16, 17, 22, 23, 25, 26, 28, 29]
+Cup 1.0 submissions 50 finalists 6 honourable 3
+  off-ball / run 10
+  pitch control / space 5
+  pressure / defensive 7
+  xThreat 4
+  platform/dashboard/profiling 6
+  passing 2
+  physical / running demands 4
+ data used: [('Raw Tracking Data, Dynamic Events', 14), ('Raw Tracking Data, Dynamic Events, Phases of Play', 8), ('Raw Tracking Data', 8), ('Dynamic Events', 5)]
+ uses Raw Tracking Data: 40  uses Dynamic Events: 34  uses Phases of Play: 15

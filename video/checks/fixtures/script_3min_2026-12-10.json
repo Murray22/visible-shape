@@ -1,0 +1,117 @@
+{
+ "note": "The 3-minute script as it stood on master 03d316e (2026-12-10). 381 words by a whitespace split (175.1 s at 2.3 words/s, under 180), 405 spoken words with numerals read out (185.6 s, over). Planted test for the spoken-length sensor: it must fail this script.",
+ "captions": [
+  {
+   "id": "c1",
+   "text": "Broadcast tracking only sees what the camera sees."
+  },
+  {
+   "id": "c2",
+   "text": "In twenty A-League matches from SkillCorner, the camera catches 63% of player-frames in play."
+  },
+  {
+   "id": "c3",
+   "text": "All ten outfield defenders are on screen together in only 16% of defending frames."
+  },
+  {
+   "id": "c4",
+   "text": "So I asked: how wrong is a team's line height when defenders are off screen?"
+  },
+  {
+   "id": "c5",
+   "text": "And can you fix it?"
+  },
+  {
+   "id": "c6",
+   "text": "The camera follows the ball. So the defenders it drops are the deepest ones."
+  },
+  {
+   "id": "c7",
+   "text": "Measure the line from the players you can see and it sits too high, by about 3.4 metres on average."
+  },
+  {
+   "id": "c9",
+   "text": "Averaged over each team's matches it's still off by about the spread between teams,"
+  },
+  {
+   "id": "c10",
+   "text": "and in a league table built that way all thirteen teams come out too high (both checked afterwards)."
+  },
+  {
+   "id": "c11",
+   "text": "[Steve: why I care about this, in my own words.]"
+  },
+  {
+   "id": "c12",
+   "text": "To test a fix, I needed frames where I know the truth."
+  },
+  {
+   "id": "c13",
+   "text": "101,367 frames show all ten defenders."
+  },
+  {
+   "id": "c14",
+   "text": "I hid players in those using real camera views from other matches with the ball in the same spot."
+  },
+  {
+   "id": "c16",
+   "text": "Then I compared three ways to get the line back: visible players only;"
+  },
+  {
+   "id": "c17",
+   "text": "a fill-in that puts each hidden defender at their role's usual spot;"
+  },
+  {
+   "id": "c18",
+   "text": "and an estimator that also reads where the visible defenders stand."
+  },
+  {
+   "id": "c19",
+   "text": "I wrote the plan down before running the analysis, and held out each match in turn."
+  },
+  {
+   "id": "c20",
+   "text": "Visible-only missed by 6.6 metres."
+  },
+  {
+   "id": "c21",
+   "text": "The fill-in cut that to 3.5 and took out almost all the bias."
+  },
+  {
+   "id": "c22",
+   "text": "The estimator got to 1.8, better than the fill-in in all twenty matches."
+  },
+  {
+   "id": "c23",
+   "text": "But the gain is all in the middle third."
+  },
+  {
+   "id": "c24",
+   "text": "In a team's own third I can't find one."
+  },
+  {
+   "id": "c25",
+   "text": "At the real mix of hidden players, the estimator's edge shrinks only a little, to about 1.6 metres (checked afterwards)."
+  },
+  {
+   "id": "c26",
+   "text": "So the advice is plain. If the ball is in your own or the middle third, don't average a visible-only line height."
+  },
+  {
+   "id": "c27",
+   "text": "Fill the hidden defenders in at their role's usual spot, and the error in a team's average line drops from 3.5 metres to 0.5 (checked afterwards)."
+  },
+  {
+   "id": "c28",
+   "text": "It assumes you know each hidden player's role, and it says nothing about the attacking third, where there's no truth to test against."
+  },
+  {
+   "id": "c29",
+   "text": "Everything is open: one command rebuilds the analysis, an explorer shows every held-out frame, and the masking trick can test any metric on broadcast tracking."
+  },
+  {
+   "id": "c30",
+   "text": "Code and explorer: link below."
+  }
+ ]
+}

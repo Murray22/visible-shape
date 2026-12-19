@@ -1,0 +1,18 @@
+baseline (no bug): 12 passed in 0.33s
+line_height: average the deepest k+1                    -> CAUGHT | test_harness_reproduces_a_hand_computed_error, test_line_height_on_a_hand_built_back_line
+line_height: 0 instead of NaN with nobody visible       -> CAUGHT | test_line_height_on_a_hand_built_back_line
+in_view: closed boundary (<= instead of <)              -> CAUGHT | test_in_view_square_inside_outside_and_edges
+in_view: x and y swapped                                -> CAUGHT | test_in_view_square_inside_outside_and_edges, test_usage_snippet_runs_on_synthetic_frames
+donor_candidates: own match not excluded                -> CAUGHT | test_donor_candidates_respect_radius_and_exclude_the_own_match
+pick_donors: seed ignores the frame number              -> CAUGHT | test_pick_donors_is_seeded_per_frame_and_falls_back_to_the_nearest
+donor_views: polygons not repeated per mask             -> CAUGHT | test_donor_views_apply_each_picked_polygon
+fill table: > instead of >= min_rows                    -> CAUGHT | test_fill_table_value_and_its_fallback_chain
+fill table: no group fallback for unseen roles          -> CAUGHT | test_fill_table_value_and_its_fallback_chain
+fill_hidden: unknown role not clipped to row 0          -> CAUGHT | test_fill_table_value_and_its_fallback_chain
+fill_hidden: visible and hidden swapped                 -> CAUGHT | test_fill_table_value_and_its_fallback_chain, test_harness_with_training_frames_scores_fill_in_by_hand
+evaluate: truth rows tiled, not repeated per frame      -> CAUGHT | test_harness_reproduces_a_hand_computed_error
+evaluate: RMSE replaced by |mean error|                 -> CAUGHT | test_harness_reproduces_a_hand_computed_error, test_usage_snippet_runs_on_synthetic_frames
+evaluate: n_hidden reports visible count                -> CAUGHT | test_harness_reproduces_a_hand_computed_error
+canonical: b not rotated                                -> CAUGHT | test_canonical_puts_the_own_goal_line_at_a_zero_from_either_end
+restored: 12 passed in 0.19s
+ALL CAUGHT

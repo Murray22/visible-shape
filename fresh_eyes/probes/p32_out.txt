@@ -1,0 +1,81 @@
+decisions (build_episodes) 2663; rows 15978 (decisions x 6 anchors)
+
+(0) possession age at release (s), all decisions: quantiles 10/25/50/75/90 = [0.5  1.   1.5  2.65 4.2 ]
+    decisions with possession age >= x s (so the passer already holds the ball at release - x):
+      >= 0.5 s:   2434 /   2663 =  91.4%
+      >= 1.0 s:   2022 /   2663 =  75.9%
+      >= 1.5 s:   1411 /   2663 =  53.0%
+      >= 2.0 s:   1019 /   2663 =  38.3%
+      >= 2.5 s:    743 /   2663 =  27.9%
+      >= 3.0 s:    550 /   2663 =  20.7%
+      >= 3.5 s:    414 /   2663 =  15.5%
+      >= 4.0 s:    307 /   2663 =  11.5%
+      >= 5.0 s:    159 /   2663 =   6.0%
+    decisions with at least one non-line-break option (control lanes exist):   2388 /   2663 =  89.7%
+
+(1) SAMPLE BY ANCHOR t0 (closing window = [t0, t0 + 0.5 s], one-sided; defender fixed by id at t0)
+lag    valid_snapshot  in_possession  | NEAREST-to-passer defender (draft closing): closing_ok  detected_t0&t1 | LANE-defining defender: closing_ok  detected_t0&t1 | non-LB lane valid
+-3.0     2584 /   2663 =  97.0%     545 /   2663 =  20.5% |    545 /   2663 =  20.5%     505 /   2663 =  19.0% |    545 /   2663 =  20.5%     459 /   2663 =  17.2% |    533 /   2663 =  20.0%
+-2.5     2603 /   2663 =  97.7%     738 /   2663 =  27.7% |    738 /   2663 =  27.7%     686 /   2663 =  25.8% |    738 /   2663 =  27.7%     628 /   2663 =  23.6% |    714 /   2663 =  26.8%
+-2.0     2621 /   2663 =  98.4%    1014 /   2663 =  38.1% |   1014 /   2663 =  38.1%     946 /   2663 =  35.5% |   1014 /   2663 =  38.1%     876 /   2663 =  32.9% |    968 /   2663 =  36.3%
+-1.5     2637 /   2663 =  99.0%    1404 /   2663 =  52.7% |   1404 /   2663 =  52.7%    1311 /   2663 =  49.2% |   1404 /   2663 =  52.7%    1208 /   2663 =  45.4% |   1323 /   2663 =  49.7%
+-1.0     2648 /   2663 =  99.4%    2016 /   2663 =  75.7% |   2016 /   2663 =  75.7%    1920 /   2663 =  72.1% |   2016 /   2663 =  75.7%    1777 /   2663 =  66.7% |   1843 /   2663 =  69.2%
+-0.5     2656 /   2663 =  99.7%    2428 /   2663 =  91.2% |   2428 /   2663 =  91.2%    2323 /   2663 =  87.2% |   2428 /   2663 =  91.2%    2196 /   2663 =  82.5% |   2208 /   2663 =  82.9%
+
+    (all pre-possession rows are excluded above; the share of VALID snapshots that fall before the passer's possession start:)
+      -3.0 s:   2039 /   2584 =  78.9%
+      -2.5 s:   1865 /   2603 =  71.6%
+      -2.0 s:   1607 /   2621 =  61.3%
+      -1.5 s:   1233 /   2637 =  46.8%
+      -1.0 s:    632 /   2648 =  23.9%
+      -0.5 s:    228 /   2656 =   8.6%
+      anchor: the draft disclosed 228 of 2,656 valid snapshots before possession start at -0.5 s
+
+(2) DETECTION at t0 and at t0+0.5 s, among valid in-possession snapshots
+-3.0 n=  545  passer det t0  93.8%  receiver det t0  70.1%  lane-defender det t0  86.8% t0+.5  87.7% (present t0+.5 100.0%)  nearest det t0  95.2% t0+.5  95.2% (present t0+.5 100.0%)  passer det t0+.5  93.8%
+-2.5 n=  738  passer det t0  93.9%  receiver det t0  69.4%  lane-defender det t0  87.0% t0+.5  88.5% (present t0+.5 100.0%)  nearest det t0  95.4% t0+.5  96.1% (present t0+.5 100.0%)  passer det t0+.5  94.2%
+-2.0 n= 1014  passer det t0  94.2%  receiver det t0  69.2%  lane-defender det t0  89.3% t0+.5  90.3% (present t0+.5 100.0%)  nearest det t0  96.4% t0+.5  96.5% (present t0+.5 100.0%)  passer det t0+.5  94.2%
+-1.5 n= 1404  passer det t0  94.2%  receiver det t0  67.9%  lane-defender det t0  88.5% t0+.5  89.7% (present t0+.5 100.0%)  nearest det t0  96.2% t0+.5  96.9% (present t0+.5 100.0%)  passer det t0+.5  95.0%
+-1.0 n= 2016  passer det t0  95.9%  receiver det t0  70.8%  lane-defender det t0  90.1% t0+.5  91.1% (present t0+.5 100.0%)  nearest det t0  97.4% t0+.5  97.9% (present t0+.5 100.0%)  passer det t0+.5  96.1%
+-0.5 n= 2428  passer det t0  96.3%  receiver det t0  75.0%  lane-defender det t0  92.3% t0+.5  93.8% (present t0+.5 100.0%)  nearest det t0  97.9% t0+.5  98.2% (present t0+.5 100.0%)  passer det t0+.5  96.6%
+
+(3) IDENTITY: same player as at the -0.5 s anchor? (decisions valid and in possession at both anchors; the -0.5 s anchor defender vs the t0 defender)
+-3.0 n=  545  lane-defender differs from -0.5 s lane-defender:  37.2%   nearest-to-passer differs:  22.6%
+-2.5 n=  738  lane-defender differs from -0.5 s lane-defender:  32.5%   nearest-to-passer differs:  18.4%
+-2.0 n= 1014  lane-defender differs from -0.5 s lane-defender:  29.6%   nearest-to-passer differs:  13.2%
+-1.5 n= 1404  lane-defender differs from -0.5 s lane-defender:  22.0%   nearest-to-passer differs:   8.3%
+-1.0 n= 2016  lane-defender differs from -0.5 s lane-defender:  11.9%   nearest-to-passer differs:   3.6%
+    overlap of the two roles at the same anchor (valid in-possession): share where the lane-defining opponent IS the nearest-to-passer opponent
+      -3.0 s:  35.6% of 545
+      -2.5 s:  37.8% of 738
+      -2.0 s:  37.9% of 1014
+      -1.5 s:  39.1% of 1404
+      -1.0 s:  42.8% of 2016
+      -0.5 s:  50.1% of 2428
+
+(4) COMMON SAMPLES (valid snapshot + in possession + closing computable at every listed anchor) for each defender role
+    nearest  anchors [-1.0, -0.5]: n= 2016 decisions in 20 matches (min/median per match 64/96)
+    nearest  anchors [-1.5, -1.0, -0.5]: n= 1404 decisions in 20 matches (min/median per match 43/66)
+    nearest  anchors [-2.0, -1.5, -1.0, -0.5]: n= 1014 decisions in 20 matches (min/median per match 33/49)
+    nearest  anchors [-2.0, -1.5]: n= 1014 decisions in 20 matches (min/median per match 33/49)
+    nearest  anchors [-3.0, -2.5, -2.0, -1.5, -1.0, -0.5]: n=  545 decisions in 20 matches (min/median per match 17/27)
+    lane     anchors [-1.0, -0.5]: n= 2016 decisions in 20 matches (min/median per match 64/96)
+    lane     anchors [-1.5, -1.0, -0.5]: n= 1404 decisions in 20 matches (min/median per match 43/66)
+    lane     anchors [-2.0, -1.5, -1.0, -0.5]: n= 1014 decisions in 20 matches (min/median per match 33/49)
+    lane     anchors [-2.0, -1.5]: n= 1014 decisions in 20 matches (min/median per match 33/49)
+    lane     anchors [-3.0, -2.5, -2.0, -1.5, -1.0, -0.5]: n=  545 decisions in 20 matches (min/median per match 17/27)
+
+(5) FULL DETECTED STRATUM for the nearest-defender closing (passer + nearest defender detected at t0 and t0+.5, receiver and lane-defender detected at t0), in-possession:
+      -3.0 s:    372 /    545 =  68.3%   matches 20
+      -2.5 s:    500 /    738 =  67.8%   matches 20
+      -2.0 s:    679 /   1014 =  67.0%   matches 20
+      -1.5 s:    924 /   1404 =  65.8%   matches 20
+      -1.0 s:   1387 /   2016 =  68.8%   matches 20
+      -0.5 s:   1766 /   2428 =  72.7%   matches 20
+
+(6) PROPOSED ANALYSIS SAMPLES (counts only): common sample over the listed anchors = valid + in possession + nearest-defender closing computable at each;
+    DETECTED version additionally needs, at EVERY listed anchor, passer and nearest defender detected at t0 and t0+0.5 s and receiver and lane-defender detected at t0.
+    anchors [-1.0, -0.5]: common n=2016 (played line break 947, not played 1069); detected n=1360 in 20 matches (min/median per match 40/64)
+    anchors [-1.5, -1.0, -0.5]: common n=1404 (played line break 603, not played 801); detected n=893 in 20 matches (min/median per match 25/42)
+    anchors [-2.0, -1.5]: common n=1014 (played line break 395, not played 619); detected n=666 in 20 matches (min/median per match 18/33)
+    anchors [-2.0, -1.5, -1.0, -0.5]: common n=1014 (played line break 395, not played 619); detected n=646 in 20 matches (min/median per match 17/32)

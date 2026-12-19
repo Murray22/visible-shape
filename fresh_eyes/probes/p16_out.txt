@@ -1,0 +1,11 @@
+outfield players with tracking in-play rows and an aggregate row: 201
+mean m/min: aggregate (full match, all) 115.9 | tracking in-play listed-all 147.2 | tracking detected-only 154.9
+corr with aggregate: listed-all r=0.77 ; detected-only r=0.71
+   Center Forward 18 r listed-all 0.83  det-only 0.74
+   Central Defender 29 r listed-all 0.80  det-only 0.69
+   Full Back 35 r listed-all 0.55  det-only 0.53
+   Midfield 45 r listed-all 0.46  det-only 0.51
+   Wide Attacker 74 r listed-all 0.63  det-only 0.62
+steps >=7 m/s: in detected-detected steps 69097 ; in extrapolated steps (listed, not both detected) 8708
+cross-match split-half listed-all: n=122 r=0.95 SB=0.97
+cross-match split-half detected-only: n=122 r=0.92 SB=0.96

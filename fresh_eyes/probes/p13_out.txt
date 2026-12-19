@@ -1,0 +1,14 @@
+value counts {('stop', 'False'): 17219, ('beaten', 'False'): 17286, ('beaten', 'True'): 159, ('stop', 'True'): 226}
+engagements: stop_possession_danger rate (players>=40 eng) split=alt    n_players=150 median events=   79  r=+0.34  Spearman-Brown=+0.51
+engagements: beaten_by_possession rate                  split=alt    n_players=150 median events=   79  r=+0.09  Spearman-Brown=+0.16
+engagements: force_backward rate                        split=alt    n_players=150 median events=   79  r=+0.21  Spearman-Brown=+0.35
+possession: mean overall_pressure_id faced (players>=60 poss) split=alt    n_players= 98 median events=  100  r=+0.96  Spearman-Brown=+0.98
+engagements: stop_possession_danger rate (players>=40 eng) split=period n_players=125 median events=   91  r=+0.21  Spearman-Brown=+0.35
+engagements: beaten_by_possession rate                  split=period n_players=125 median events=   91  r=+0.16  Spearman-Brown=+0.27
+engagements: force_backward rate                        split=period n_players=125 median events=   91  r=+0.27  Spearman-Brown=+0.43
+possession: mean overall_pressure_id faced (players>=60 poss) split=period n_players= 83 median events=  122  r=+0.89  Spearman-Brown=+0.94
+players with >=40 engagements: 150  >=80: 74 ; with >=60 possessions: 98
+
+team-match opponent-possession last_defensive_line_height_start: period1 vs period2  n=40  r=+0.69  SB=+0.82
+teams with >=2 matches: 12, team-matches 39; between-team SD of match means 3.04, within-team SD 2.82; ICC(1)=0.46
+line height (event col) mean 33.6 sd across team-matches 3.8  (units as in file; col describes height of last defensive line)

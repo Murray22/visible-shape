@@ -1,0 +1,7 @@
+/home/steve_murray/projects/analytics-cup-football/fresh_eyes/probes/p18_defensive_visibility.py:34: RuntimeWarning: Mean of empty slice
+  gkx=np.nanmean(X[m][:,gkc],axis=1) if len(gkc) else np.zeros(m.sum())
+frames (defending-side, in play, >=9 outfield on pitch): 613179
+defending outfield players detected: share frames >=6: 0.768  >=8: 0.468  >=9: 0.317  all: 0.158
+median # detected of ~10: 7  mean 6.93
+deepest listed outfield defender is detected in 0.482 of frames
+attacking-side comparison: >=8 detected 0.404 ; all 0.084

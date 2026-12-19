@@ -1,0 +1,47 @@
+(a) OBSERVED hidden defenders per thinned in-play defending frame (ball a < 2L/3)
+all | n=44505 | mean hidden 2.30 | P(0) 0.215 | P(>=1) 0.785 | P(>=3) 0.386 | P(>=5) 0.124 | P(visible<4, i.e. hidden>=7) 0.045
+own third/left | n=5894 | mean hidden 2.07 | P(0) 0.213 | P(>=1) 0.787 | P(>=3) 0.328 | P(>=5) 0.088 | P(visible<4, i.e. hidden>=7) 0.033
+own third/central | n=3997 | mean hidden 1.97 | P(0) 0.203 | P(>=1) 0.797 | P(>=3) 0.296 | P(>=5) 0.088 | P(visible<4, i.e. hidden>=7) 0.026
+own third/right | n=6569 | mean hidden 2.05 | P(0) 0.205 | P(>=1) 0.795 | P(>=3) 0.307 | P(>=5) 0.087 | P(visible<4, i.e. hidden>=7) 0.037
+middle third/left | n=9707 | mean hidden 2.44 | P(0) 0.222 | P(>=1) 0.778 | P(>=3) 0.414 | P(>=5) 0.143 | P(visible<4, i.e. hidden>=7) 0.056
+middle third/central | n=8132 | mean hidden 2.35 | P(0) 0.234 | P(>=1) 0.766 | P(>=3) 0.421 | P(>=5) 0.138 | P(visible<4, i.e. hidden>=7) 0.042
+middle third/right | n=10206 | mean hidden 2.57 | P(0) 0.206 | P(>=1) 0.794 | P(>=3) 0.450 | P(>=5) 0.155 | P(visible<4, i.e. hidden>=7) 0.058
+
+    OBSERVED hidden-row share by position group, by depth third (rows: hidden / on-pitch outfield rows of that group)
+own third {'Central Defender': 0.084, 'Full Back': 0.129, 'Midfield': 0.13, 'Wide Attacker': 0.274, 'Center Forward': 0.498}
+middle third {'Central Defender': 0.409, 'Full Back': 0.361, 'Midfield': 0.118, 'Wide Attacker': 0.147, 'Center Forward': 0.184}
+    OBSERVED share of all hidden rows by group (ball a < 2L/3):  {'Central Defender': 0.272, 'Full Back': 0.24, 'Midfield': 0.129, 'Wide Attacker': 0.159, 'Center Forward': 0.2}
+    OBSERVED hidden-row share by acronym (hidden / rows; n rows >= 2000 only):
+      AM rows 15172 hidden 0.207
+      CB rows 9947 hidden 0.275
+      CF rows 68478 hidden 0.300
+      DM rows 6088 hidden 0.113
+      LB rows 34136 hidden 0.278
+      LCB rows 43297 hidden 0.295
+      LDM rows 10478 hidden 0.121
+      LF rows 2748 hidden 0.220
+      LM rows 32543 hidden 0.109
+      LW rows 40673 hidden 0.192
+      LWB rows 8095 hidden 0.222
+      RB rows 37346 hidden 0.285
+      RCB rows 43249 hidden 0.286
+      RDM rows 11030 hidden 0.120
+      RF rows 2617 hidden 0.334
+      RM rows 32277 hidden 0.100
+      RW rows 37512 hidden 0.186
+      RWB rows 9364 hidden 0.279
+
+(b) POLYGON-IMPLIED hidden defenders when 5 ball-matched donor polygons (<= 3 m, other matches) are placed over each full-view target (targets 9576, masks 47880)
+all | n=47880 | mean hidden 2.11 | P(0) 0.308 | P(>=1) 0.692 | P(>=3) 0.356 | P(>=5) 0.143 | P(visible<4, i.e. hidden>=7) 0.052
+own third/left | n=6280 | mean hidden 1.36 | P(0) 0.410 | P(>=1) 0.590 | P(>=3) 0.196 | P(>=5) 0.061 | P(visible<4, i.e. hidden>=7) 0.016
+own third/central | n=4060 | mean hidden 1.10 | P(0) 0.522 | P(>=1) 0.478 | P(>=3) 0.147 | P(>=5) 0.054 | P(visible<4, i.e. hidden>=7) 0.020
+own third/right | n=6725 | mean hidden 1.36 | P(0) 0.413 | P(>=1) 0.587 | P(>=3) 0.206 | P(>=5) 0.051 | P(visible<4, i.e. hidden>=7) 0.012
+middle third/left | n=10795 | mean hidden 2.41 | P(0) 0.247 | P(>=1) 0.753 | P(>=3) 0.426 | P(>=5) 0.165 | P(visible<4, i.e. hidden>=7) 0.059
+middle third/central | n=9505 | mean hidden 2.76 | P(0) 0.231 | P(>=1) 0.769 | P(>=3) 0.466 | P(>=5) 0.230 | P(visible<4, i.e. hidden>=7) 0.100
+middle third/right | n=10515 | mean hidden 2.52 | P(0) 0.231 | P(>=1) 0.769 | P(>=3) 0.455 | P(>=5) 0.185 | P(visible<4, i.e. hidden>=7) 0.060
+    POLYGON-IMPLIED hidden-row share by position group: {'Central Defender': 0.3, 'Full Back': 0.293, 'Midfield': 0.112, 'Wide Attacker': 0.16, 'Center Forward': 0.193}
+    POLYGON-IMPLIED share of all hidden rows by group: {'Central Defender': 0.314, 'Full Back': 0.275, 'Midfield': 0.128, 'Wide Attacker': 0.142, 'Center Forward': 0.141}
+
+(a) vs (b) by depth third: mean hidden observed (all defending frames) | mean hidden polygon-implied on full-view targets | observed among NON-full-view frames
+own third 2.03 | 1.30 | 2.57
+middle third 2.46 | 2.55 | 3.15

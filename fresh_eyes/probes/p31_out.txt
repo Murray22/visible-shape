@@ -1,0 +1,31 @@
+defending frames with ball xy: 620378
+
+(1) DEFENDER ROWS by ball cell: cell | frames | detected | extrapolated (listed, not detected) | unlisted
+own third/left | 58891 | 0.795 | 0.205 | 0.000
+own third/central | 40098 | 0.802 | 0.198 | 0.000
+own third/right | 65528 | 0.795 | 0.205 | 0.000
+middle third/left | 97133 | 0.756 | 0.244 | 0.000
+middle third/central | 81350 | 0.764 | 0.236 | 0.000
+middle third/right | 102207 | 0.744 | 0.256 | 0.000
+opp third/left | 48014 | 0.556 | 0.444 | 0.000
+opp third/central | 75304 | 0.486 | 0.514 | 0.000
+opp third/right | 51853 | 0.563 | 0.437 | 0.000
+ALL | 620378 | 0.702 | 0.298 | 0.000
+
+    by position group (all cells) / own+middle third only (ball a < 2L/3) / opponent third: detected | extrapolated | unlisted
+    Central Defender: 0.542 0.458 0.000 || 0.710 0.290 0.000 || 0.111 0.889 0.000
+    Full Back: 0.600 0.400 0.000 || 0.724 0.276 0.000 || 0.286 0.714 0.000
+    Midfield: 0.815 0.185 0.000 || 0.878 0.122 0.000 || 0.657 0.343 0.000
+    Wide Attacker: 0.807 0.193 0.000 || 0.806 0.194 0.000 || 0.811 0.189 0.000
+    Center Forward: 0.750 0.250 0.000 || 0.700 0.300 0.000 || 0.873 0.127 0.000
+
+(2) VENDOR-FILLED FRAMES: share of defending frames (by depth third) with all 10 defenders listed | listed with >=1 extrapolated | full-view | at least one unlisted
+own third | 1.000 | 0.791 | 0.209 | 0.000
+middle third | 1.000 | 0.781 | 0.219 | 0.000
+opp third | 1.000 | 0.967 | 0.033 | 0.000
+    mean # extrapolated defenders per frame (listed, not detected): own third 2.03, middle third 2.46, opp third 4.72
+
+(3) POLYGON FIDELITY for defender rows (frames with polygon + ball xy; listed rows only): depth third | P(detected | inside) | P(detected | outside) | P(inside | extrapolated) | P(inside | detected) | share of rows outside
+own third | 0.976 | 0.048 | 0.106 | 0.990 | 0.174
+middle third | 0.987 | 0.052 | 0.045 | 0.985 | 0.224
+opp third | 0.987 | 0.031 | 0.017 | 0.976 | 0.434

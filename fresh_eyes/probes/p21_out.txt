@@ -1,0 +1,4 @@
+game_state of possession events {'drawing': 7787, 'losing': 5650, 'winning': 5273}
+team-matches 40  with >=20 possessions leading: 22  trailing: 22  both: 6
+engagements 17445 fill {'xshot_player_possession_max': 0.974, 'xloss_player_possession_max': 0.974, 'xshot_player_possession_end': 0.974}
+possession_loss by third where possession started {'defensive_third': 373, 'attacking_third': 485, 'middle_third': 617}

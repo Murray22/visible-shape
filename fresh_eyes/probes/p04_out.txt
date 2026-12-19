@@ -1,0 +1,42 @@
+PER MATCH: mid, on-pitch player-frames, listed share, detected share, listed-but-not-on-pitch frames
+1874553 1326182 0.734 0.425 0
+1886347 1298902 0.736 0.436 0
+1899585 1331242 0.672 0.371 0
+1925299 1348182 0.782 0.453 0
+1927964 1299120 0.758 0.466 0
+1953632 1303081 0.741 0.460 0
+1959846 1287682 0.730 0.417 0
+1986691 1299562 0.729 0.429 0
+1996435 1267222 0.756 0.497 0
+1996436 1325742 0.715 0.396 0
+2006229 1303521 0.745 0.469 0
+2006363 1299559 0.751 0.398 0
+2007448 1277342 0.763 0.412 0
+2007721 1265902 0.805 0.479 0
+2010085 1297362 0.772 0.427 0
+2011166 1304402 0.658 0.345 0
+2013725 1249402 0.792 0.427 0
+2015213 1317818 0.810 0.426 0
+2016236 1320902 0.731 0.359 0
+2017461 1285922 0.691 0.354 0
+POOLED listed 0.743 detected 0.422
+
+BY KEY (on-pitch player-frames, listed share, detected share)
+('role', 'Center Forward') 3624600 0.746 0.447
+('role', 'Central Defender') 5028615 0.744 0.368
+('role', 'Full Back') 4733719 0.744 0.427
+('role', 'Midfield') 5744614 0.740 0.522
+('role', 'Other') 2364460 0.743 0.131
+('role', 'Wide Attacker') 4503051 0.744 0.483
+('side', np.int64(1)) 12997858 0.743 0.422
+('side', np.int64(2)) 13001201 0.743 0.422
+('state', 'OTIP') 7026010 0.980 0.638
+('state', 'TIP') 7027813 0.980 0.614
+('state', 'no_poss') 11945236 0.465 0.182
+
+PER PLAYER-MATCH (>=5min on pitch) n=617
+ detected share quantiles 5/25/50/75/95: [0.152 0.386 0.446 0.507 0.584]
+ listed share quantiles 5/25/50/75/95: [0.65  0.714 0.741 0.768 0.811]
+detected run: n=98393 seconds median 7.6 mean 11.2 p90 24.7 p99 54.4; share of total time in runs >5s: 0.913, >30s: 0.233
+listed-but-extrapolated run: n=126669 seconds median 3.5 mean 6.6 p90 14.8 p99 45.9; share of total time in runs >5s: 0.789, >30s: 0.192
+unlisted run: n=29058 seconds median 16.3 mean 23.0 p90 45.1 p99 129.4; share of total time in runs >5s: 0.998, >30s: 0.484

@@ -1,0 +1,44 @@
+defending frames with ball xy: 620378 of 630971 (0.9832) ; ball detected (is_detected==1) among those: 0.945 ; among full-view: 0.986
+camera polygon present: all defending frames 0.942 ; full-view frames 1.000
+
+CELL | all defending frames | share | full-view | share of full-view | full-view / all (within cell) | thinned full-view | matches with >=20 thinned | teams with >=20 thinned | polygon area median m2 (all) | (full-view)
+own third/left | 58891 | 0.095 | 12747 | 0.126 | 0.216 | 1256 | 17 | 13 | 2643 | 2670
+own third/central | 40098 | 0.065 | 8202 | 0.081 | 0.205 | 812 | 17 | 13 | 2459 | 2439
+own third/right | 65528 | 0.106 | 13438 | 0.132 | 0.205 | 1345 | 19 | 13 | 2627 | 2636
+middle third/left | 97133 | 0.157 | 21589 | 0.213 | 0.222 | 2159 | 19 | 13 | 2542 | 2945
+middle third/central | 81350 | 0.131 | 18805 | 0.185 | 0.231 | 1901 | 19 | 13 | 2485 | 3026
+middle third/right | 102207 | 0.165 | 21020 | 0.207 | 0.206 | 2103 | 18 | 13 | 2528 | 3012
+opp third/left | 48014 | 0.077 | 1440 | 0.014 | 0.030 | 145 | 3 | 4 | 2743 | 3410
+opp third/central | 75304 | 0.121 | 2795 | 0.028 | 0.037 | 280 | 5 | 6 | 2749 | 3616
+opp third/right | 51853 | 0.084 | 1486 | 0.015 | 0.029 | 144 | 2 | 3 | 2775 | 3245
+total-variation distance between the ball-cell distribution of all defending frames and of full-view frames: 0.226
+
+By depth (marginal): depth | all frames share | full-view share of cell
+own third 0.265 0.209
+middle third 0.452 0.219
+opp third 0.282 0.033
+
+Per-match full-view thinned frames by depth third (rows = matches): own / middle / opp
+1874553 221 278 18
+1886347 270 320 20
+1899585 158 186 9
+1925299 311 256 6
+1927964 147 614 81
+1953632 154 604 76
+1959846 135 239 18
+1986691 270 328 27
+1996435 300 696 78
+1996436 145 342 8
+2006229 171 637 88
+2006363 131 120 10
+2007448 167 113 5
+2007721 325 654 22
+2010085 141 143 11
+2011166 96 58 3
+2013725 90 210 35
+2015213 42 182 41
+2016236 53 54 3
+2017461 86 129 10
+
+Ball a (distance from own goal line, m) quantiles 5/25/50/75/95: all defending [10.8 33.6 54.3 72.6 93.7] ; full-view [12.9 29.8 43.3 55.8 70.8]
+Polygon area m2 quantiles 10/50/90: all [1747. 2594. 3971.] ; full-view [2075. 2884. 4204.]

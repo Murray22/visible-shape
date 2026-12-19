@@ -1,0 +1,16 @@
+# HALF-TIME INFLUENCE (POST HOC), orientation goalkeeper, cache /home/steve_murray/projects/analytics-cup-football/data/cache/visible_shape_blind_goalkeeper
+primary frames 9573, pairs 47865
+flagged truth frames present in this run: 13 of 16
+pairs built on them: 65
+## the flagged pairs
+  third (0 own, 1 middle): [0, 65]; hidden counts: [26, 12, 13, 2, 5, 3, 1, 0, 1, 0, 2]
+  real-mix weight: flagged mean 1.146 (max 6.349); all pairs mean 1.000; flagged share of total weight 0.0016 (share of pairs 0.0014)
+  V: flagged |error| median 0.00 m, max 22.73; all pairs median 0.00; flagged share of squared error: unweighted 0.001, real-mix 0.001
+  F: flagged |error| median 0.00 m, max 3.42; all pairs median 0.11; flagged share of squared error: unweighted 0.000, real-mix 0.000
+  B: flagged |error| median 5.79 m, max 7.92; all pairs median 3.52; flagged share of squared error: unweighted 0.001, real-mix 0.002
+  E: flagged |error| median 0.48 m, max 5.54; all pairs median 0.68; flagged share of squared error: unweighted 0.001, real-mix 0.003
+## RMSE and E - F, with and without the flagged pairs (E - F as point [95% match-bootstrap CI])
+  unweighted, all pairs: RMSE V 6.573 F 3.497 B 5.397 E 1.742; E-F -1.754 [-1.917, -1.576]
+  unweighted, without flagged: RMSE V 6.574 F 3.499 B 5.397 E 1.742; E-F -1.756 [-1.919, -1.576]
+  real mix, all pairs: RMSE V 5.690 F 3.417 B 5.439 E 1.856; E-F -1.561 [-1.749, -1.310]
+  real mix, without flagged: RMSE V 5.691 F 3.419 B 5.439 E 1.855; E-F -1.565 [-1.753, -1.314]

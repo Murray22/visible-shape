@@ -1,0 +1,12 @@
+possession {('lead_to_shot', 'False'): 17285, ('lead_to_goal', 'False'): 18529, ('lead_to_shot', 'True'): 1425, ('lead_to_goal', 'True'): 181}
+engagement {('stop_possession_danger', 'False'): 17219, ('reduce_possession_danger', 'False'): 16856, ('beaten_by_possession', 'False'): 17286, ('beaten_by_movement', 'False'): 17258, ('force_backward', 'False'): 16424, ('possession_danger', 'False'): 12972, ('lead_to_shot', 'False'): 15673, ('lead_to_goal', 'False'): 17237, ('beaten_by_possession', 'True'): 159, ('possession_danger', 'True'): 4473, ('lead_to_shot', 'True'): 1772, ('stop_possession_danger', 'True'): 226, ('force_backward', 'True'): 1021, ('reduce_possession_danger', 'True'): 589, ('lead_to_goal', 'True'): 208, ('beaten_by_movement', 'True'): 187}
+engagement_subtype {'pressure': 4636, 'recovery_press': 4084, 'other': 3251, 'pressing': 3847, 'counter_press': 1627}
+
+mean pressure id faced, odd/even possessions split, by position group:
+  Central Defender n 26 r=0.70  mean 1.73 sd 0.27
+  Midfield n 33 r=0.90  mean 2.61 sd 0.44
+  Wide Attacker n 11 r=0.85  mean 3.13 sd 0.31
+  Full Back n 21 r=0.89  mean 2.56 sd 0.32
+  Center Forward n 4 r=0.97  mean 3.43 sd 0.20
+  Other n 3 r=nan  mean 1.47 sd 0.20
+  pooled within-role (role-demeaned) r=0.86 n=98 ; total-sd 0.62 ; within-role sd 0.34

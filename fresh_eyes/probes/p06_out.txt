@@ -1,0 +1,6 @@
+dd: steps n=5481291, zero-displacement share 0.0030; speed m/s median 2.00 p90 4.49 p99 6.79 p99.9 8.22; share>12 m/s 0.00002; share >9 m/s 0.0002
+ee: steps n=4062037, zero-displacement share 0.0037; speed m/s median 1.30 p90 3.22 p99 5.20 p99.9 7.04; share>12 m/s 0.00002; share >9 m/s 0.0001
+detected 3-frame accel m/s^2: p1 -3.9 p99 3.5 share |a|>10: 0.0002; share |a|>20 0.0000
+path/displacement over 0.5s (1.0 = perfectly smooth) among moving detected windows: median 1.001 p90 1.009
+extrapolated stretches: second difference |x(t+1)-2x(t)+x(t-1)| median 0.0100 m  p90 0.0224 m  (0 = constant velocity)
+share of x values with <=2 decimals 1.0

@@ -1,0 +1,21 @@
+1874553 n 934 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+1886347 n 964 x slope(flipped) 0.997  y slope(flipped) 1.002  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.009
+1899585 n 858 x slope(flipped) 1.001  y slope(flipped) 1.001  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.007
+1925299 n 1006 x slope(flipped) 1.001  y slope(flipped) 0.996  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.017
+1927964 n 1102 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+1953632 n 939 x slope(flipped) 0.997  y slope(flipped) 0.998  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.004
+1959846 n 920 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+1986691 n 886 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+1996435 n 972 x slope(flipped) 1.000  y slope(flipped) 0.995  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.008
+1996436 n 771 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2006229 n 951 x slope(flipped) 1.000  y slope(flipped) 0.997  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.005
+2006363 n 942 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2007448 n 833 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2007721 n 932 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2010085 n 916 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2011166 n 723 x slope(flipped) 0.998  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.015
+2013725 n 868 x slope(flipped) 1.003  y slope(flipped) 1.002  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.018
+2015213 n 838 x slope(flipped) 1.001  y slope(flipped) 0.997  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.014
+2016236 n 898 x slope(flipped) 1.000  y slope(flipped) 1.000  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.000
+2017461 n 768 x slope(flipped) 1.000  y slope(flipped) 1.002  share of events with |event xy - tracking xy (both flipped by attacking side)| > 2 m: 0.003
+possession end_type counts {'pass': 16072, 'shot': 526, 'possession_loss': 1475, 'clearance': 341, 'foul_suffered': 222, 'unknown': 74}

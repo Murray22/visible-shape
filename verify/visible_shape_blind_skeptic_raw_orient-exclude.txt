@@ -1,0 +1,37 @@
+# SKEPTIC CHECKS (POST HOC), LH only; sigma_LH 3.0312
+## 1 Placebo for E: shuffle visible players' positions across test pairs within the same (ball cell, hidden count)
+consistency: refit predictions equal the stored run (max abs diff 0.00e+00)
+RMSE LH  real: V 6.583 F 3.501 B 5.397 E 1.743 | placebo: V 12.259 F 9.365 E 9.982
+E_placebo minus F_real (RMSE, does the E gain over the real fill-in survive scrambled visible positions): +6.481 [+6.291, +6.660] SE 0.094 MDE 0.262 p 0.0005
+E_placebo minus E_real: +8.239 [+8.039, +8.412] SE 0.093 MDE 0.261 p 0.0005
+E_placebo minus B: +4.585 [+4.350, +4.833] SE 0.123 MDE 0.345 p 0.0005
+share of E's gain over F that remains under the placebo: -3.688 (gain real 1.758 m, gain placebo -6.481 m)
+  own third: RMSE F 1.451, E real 1.441, E placebo 7.484
+  middle third: RMSE F 4.229, E real 1.890, E placebo 11.128
+  hidden 0: RMSE F 0.000, E real 0.456, E placebo 9.622
+  hidden 1: RMSE F 0.988, E real 0.874, E placebo 10.081
+  hidden 2: RMSE F 2.105, E real 1.247, E placebo 10.126
+  hidden 3: RMSE F 3.733, E real 1.634, E placebo 10.272
+  hidden 4: RMSE F 5.412, E real 2.104, E placebo 10.585
+  hidden 5+: RMSE F 7.058, E real 3.638, E placebo 9.834
+## 2 Team-level usefulness: per team-match mean LH over masked test frames vs the true full-view mean (40 team-matches)
+  V: team-match RMSE 3.360 m, bias +3.088, RMSE after removing bias 1.325, correlation with truth 0.982, SD of estimates 5.553
+  F: team-match RMSE 0.738 m, bias -0.065, RMSE after removing bias 0.736, correlation with truth 0.991, SD of estimates 4.173
+  B: team-match RMSE 1.590 m, bias -0.539, RMSE after removing bias 1.496, correlation with truth 0.945, SD of estimates 4.206
+  E: team-match RMSE 0.400 m, bias -0.066, RMSE after removing bias 0.395, correlation with truth 0.996, SD of estimates 4.597
+  truth: SD across team-matches 4.615 m; between-team SD sigma_LH 3.031 m (variance component)
+  13 team means, V: RMSE 3.471, correlation 0.985 (truth SD across teams 3.720)
+  13 team means, F: RMSE 0.547, correlation 0.995 (truth SD across teams 3.720)
+  13 team means, E: RMSE 0.310, correlation 0.996 (truth SD across teams 3.720)
+## 3 Realistic hidden-count mix: reweight pairs to the observed hidden-count distribution on real thinned in-play defending frames (ball xy, a<2L/3), by depth third
+  observed share of hidden>=1: 0.785; simulated 0.686; reweighted simulated 0.785
+  observed mean hidden 2.299; simulated 2.095; reweighted 2.299
+  joint (third, hidden) reweighting, pooled: RMSE V 5.699 F 3.420 B 5.442 E 1.858; E-F -1.562 [-1.757, -1.299] SE 0.116 MDE 0.325 p 0.0005; E-V -3.841 [-4.330, -3.223] SE 0.282 MDE 0.789 p 0.0005
+  within-third reweighting, own third: RMSE V 2.639 F 1.798 B 3.993 E 1.868; E-F +0.070 [-0.206, +0.399] SE 0.155 MDE 0.433 p 0.6580; E-V -0.771 [-1.125, -0.417] SE 0.186 MDE 0.520 p 0.0005
+  within-third reweighting, middle third: RMSE V 6.889 F 4.082 B 6.135 E 1.852; E-F -2.230 [-2.367, -2.081] SE 0.072 MDE 0.201 p 0.0005; E-V -5.037 [-5.420, -4.541] SE 0.223 MDE 0.623 p 0.0005
+  unweighted for reference: RMSE V 6.583 F 3.501 E 1.743
+## 4 E against F by whether any defender is hidden (post-mask)
+  >=1 hidden (n 32772): RMSE F 4.228, E 2.082; E-F -2.145 [-2.307, -1.965] SE 0.089 MDE 0.249 p 0.0005
+  none hidden (n 15028): RMSE F 0.000, E 0.456; E-F +0.456 [+0.415, +0.494] SE 0.020 MDE 0.057 p 0.0005
+## 5 Drop-one-team range of the primary Delta (E-F, pooled RMSE, point estimates)
+  range [-1.8001, -1.7104] (full -1.7575); 866:-1.773, 867:-1.765, 868:-1.765, 869:-1.752, 870:-1.800, 871:-1.776, 1802:-1.780, 1803:-1.727, 1804:-1.755, 1805:-1.784, 2380:-1.725, 2902:-1.732, 4177:-1.710

@@ -1,0 +1,26 @@
+matches 20 goals total 66 (per match 3.30)
+teams 13 {'Brisbane Roar FC': 3, 'Adelaide United Football Club': 3, 'Auckland FC': 7, 'Newcastle United Jets FC': 1, 'Wellington Phoenix FC': 3, 'Perth Glory Football Club': 2, 'Western Sydney Wanderers FC': 2, 'Central Coast Mariners Football Club': 4, 'Melbourne City FC': 3, 'Melbourne Victory Football Club': 4, 'Western United': 4, 'Sydney Football Club': 2, 'Macarthur FC': 2}
+n phases 8834
+phase_type: n, shot_rate, goal_rate, median duration s, out-of-possession counterpart
+  create 2880 0.090 0.0073 6.3
+  chaotic 1802 0.004 0.0000 2.9
+  finish 1623 0.185 0.0216 6.1
+  build_up 1196 0.060 0.0075 6.9
+  direct 677 0.032 0.0044 3.2
+  set_play 360 0.289 0.0306 4.8
+  transition 185 0.254 0.0541 11.4
+  quick_break 111 0.450 0.0450 8.5
+phases leading to shot 864 goal 94
+
+DEFENDING phase type (team out of possession): n phases, shots conceded rate, goals conceded rate
+  medium_block 2880 0.090 0.0073
+  chaotic 1802 0.004 0.0000
+  low_block 1623 0.185 0.0216
+  high_block 1196 0.060 0.0075
+  defending_direct 677 0.032 0.0044
+  defending_set_play 360 0.289 0.0306
+  defending_transition 185 0.254 0.0541
+  defending_quick_break 111 0.450 0.0450
+
+events fully_extrapolated by type: {('player_possession', 'False'): 18434, ('off_ball_run', ''): 9898, ('passing_option', 'False'): 40910, ('passing_option', 'True'): 7398, ('on_ball_engagement', ''): 17445, ('player_possession', 'True'): 276}
+player_possession start/end matched flags: {('start', 'True'): 18266, ('end', 'True'): 18162, ('start', 'False'): 444, ('end', 'False'): 548}

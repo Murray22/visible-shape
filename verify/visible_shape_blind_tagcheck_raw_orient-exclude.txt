@@ -1,0 +1,25 @@
+# tag-index diagnostic (POST HOC)
+main (seed 20261009, r 3 m, 4 measures): Delta -1.765 [-1.923, -1.584] SE 0.087 MDE 0.245 p 0.0005; RMSE V 6.576 F 3.521 B 5.397 E 1.756; mean hidden 2.093
+  hidden strata counts 0,1,2,3,4,5+: [14964, 8973, 6999, 5726, 4335, 6803]
+  LH RMSE V/F/B/E: 6.576 / 3.521 / 5.397 / 1.756  bias +3.432 / +0.118 / +0.028 / +0.007
+  W RMSE V/F/B/E: 7.538 / 3.884 / 5.878 / 3.300  bias -3.600 / -0.918 / -0.036 / -0.006
+  DP RMSE V/F/B/E: 7.586 / 5.200 / 4.620 / 2.754  bias -4.561 / -0.487 / -0.004 / -0.013
+  AREA RMSE V/F/B/E: 259.103 / 142.039 / 149.196 / 87.896  bias -172.979 / -43.401 / -0.647 / -0.304
+  LH hidden 1: V 1.141 F 0.938 E 0.851
+  LH hidden 2: V 2.822 F 2.066 E 1.236
+  LH hidden 3: V 5.620 F 3.841 E 1.690
+  LH hidden 4: V 9.002 F 5.364 E 2.156
+  LH hidden 5+: V 14.687 F 7.129 E 3.650
+  per-match primary delta range [-2.290, -0.413]; matches improved 20
+  S1: -4.820 [-5.416, -4.072] SE 0.343 MDE 0.961 p 0.0005
+  S2: -3.641 [-3.807, -3.466] SE 0.087 MDE 0.243 p 0.0005
+  S3: -4.239 [-4.874, -3.481] SE 0.355 MDE 0.993 p 0.0005
+  S4: -4.831 [-5.253, -4.302] SE 0.243 MDE 0.682 p 0.0005
+  S5: -171.207 [-189.467, -149.346] SE 10.070 MDE 28.196 p 0.0005
+  S6: -2.991 [-3.159, -2.802] SE 0.090 MDE 0.251 p 0.0005
+  S7: -3.055 [-3.514, -2.487] SE 0.264 MDE 0.738 p 0.0005
+  own third primary: -0.009 [-0.124, +0.111] SE 0.060 MDE 0.168 p 0.8760
+  middle third primary: -2.345 [-2.467, -2.213] SE 0.065 MDE 0.182 p 0.0005
+D3a seed 20261010: Delta -1.734 [-1.899, -1.549] SE 0.091 MDE 0.254 p 0.0005; RMSE V 6.623 F 3.511 B 5.397 E 1.777; mean hidden 2.105
+D3b radius 5 m: Delta -1.767 [-1.922, -1.581] SE 0.087 MDE 0.245 p 0.0005; RMSE V 6.692 F 3.572 B 5.397 E 1.805; mean hidden 2.159
+D3c donors not full-view: Delta -1.893 [-2.062, -1.701] SE 0.093 MDE 0.261 p 0.0005; RMSE V 7.062 F 3.709 B 5.397 E 1.815; mean hidden 2.299

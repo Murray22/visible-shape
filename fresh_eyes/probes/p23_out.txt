@@ -1,0 +1,8 @@
+episodes 2663 corridor rows 2656
+(a) snapshots re-derived n=2656: passer detected 0.962 (2554), receiver detected 0.745 (1979), ball detected 0.980
+    lane-defining opponent detected 0.922; nearest-to-passer opponent detected 0.977; detected opponents per snapshot mean 7.0 (of ~10 listed), share of snapshots with all passer+receiver+lane-defender detected 0.725
+    clearance when lane-defining opponent is extrapolated: n=207 mean 2.26 m ; when detected: n=2449 mean 2.45 m
+(b) release minus vendor peak_passing_option_frame (s), line-break options: n=4561 median 0.10 p10 0.00 p90 1.80; share where peak is later than the -0.5 s snapshot: 0.632
+(c) corr(corridor_clearance_m, lane_length_m) = -0.07; corr(clearance, receiver_separation_m) = 0.33
+    mean lane_length_m: selected 24.1 rejected 21.3
+    mean corridor_clearance_m by lane-length tercile: [2.35, 2.77, 2.19]

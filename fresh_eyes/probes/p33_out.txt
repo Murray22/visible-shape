@@ -1,0 +1,92 @@
+Sample filter for every row below: valid snapshot and passer already in possession at t0 (poss_age_s >= 0). Marginals only.
+
+(1) CLEARANCE (m) at t0, valid in-possession snapshots
+-3.0  clearance                          n=  545 mean   2.50 sd  2.02 | q01   0.06 q05   0.28 q25   1.10 q50   1.96 q75   3.36 q95   6.06 q99   9.58
+-2.5  clearance                          n=  738 mean   2.48 sd  1.95 | q01   0.03 q05   0.19 q25   1.06 q50   2.05 q75   3.50 q95   5.97 q99   8.93
+-2.0  clearance                          n= 1014 mean   2.50 sd  2.03 | q01   0.05 q05   0.22 q25   1.04 q50   2.08 q75   3.39 q95   6.16 q99   9.67
+-1.5  clearance                          n= 1404 mean   2.50 sd  1.97 | q01   0.03 q05   0.19 q25   1.03 q50   2.14 q75   3.41 q95   6.23 q99   9.13
+-1.0  clearance                          n= 2016 mean   2.59 sd  1.95 | q01   0.04 q05   0.23 q25   1.14 q50   2.21 q75   3.54 q95   6.32 q99   9.00
+-0.5  clearance                          n= 2428 mean   2.41 sd  1.74 | q01   0.03 q05   0.23 q25   1.07 q50   2.14 q75   3.34 q95   5.72 q99   7.80
+
+    same, only rows where the lane-defining opponent is detected at t0 (and extrapolated rows listed separately)
+-3.0  clearance, lane-def detected       n=  473 mean   2.51 sd  1.97 | q01   0.07 q05   0.30 q25   1.11 q50   1.98 q75   3.40 q95   6.14 q99   9.10
+      clearance, lane-def extrapolated   n=   72 mean   2.43 sd  2.33 | q01   0.02 q05   0.18 q25   0.87 q50   1.95 q75   2.81 q95   5.71 q99  11.99
+-2.5  clearance, lane-def detected       n=  642 mean   2.48 sd  1.93 | q01   0.03 q05   0.19 q25   1.05 q50   2.04 q75   3.48 q95   5.97 q99   8.86
+      clearance, lane-def extrapolated   n=   96 mean   2.49 sd  2.06 | q01   0.04 q05   0.18 q25   1.08 q50   2.05 q75   3.54 q95   5.33 q99   9.40
+-2.0  clearance, lane-def detected       n=  906 mean   2.52 sd  2.04 | q01   0.05 q05   0.25 q25   1.06 q50   2.09 q75   3.43 q95   6.52 q99   9.69
+      clearance, lane-def extrapolated   n=  108 mean   2.27 sd  1.93 | q01   0.05 q05   0.10 q25   0.76 q50   2.02 q75   2.98 q95   5.32 q99   8.11
+-1.5  clearance, lane-def detected       n= 1242 mean   2.54 sd  2.02 | q01   0.04 q05   0.19 q25   1.05 q50   2.17 q75   3.45 q95   6.43 q99   9.18
+      clearance, lane-def extrapolated   n=  162 mean   2.17 sd  1.51 | q01   0.01 q05   0.15 q25   0.94 q50   2.00 q75   3.02 q95   5.18 q99   5.70
+-1.0  clearance, lane-def detected       n= 1816 mean   2.62 sd  1.98 | q01   0.04 q05   0.24 q25   1.15 q50   2.22 q75   3.60 q95   6.41 q99   9.04
+      clearance, lane-def extrapolated   n=  200 mean   2.31 sd  1.66 | q01   0.09 q05   0.20 q25   1.02 q50   2.08 q75   3.12 q95   5.31 q99   7.27
+-0.5  clearance, lane-def detected       n= 2242 mean   2.43 sd  1.75 | q01   0.03 q05   0.23 q25   1.06 q50   2.17 q75   3.37 q95   5.73 q99   7.77
+      clearance, lane-def extrapolated   n=  186 mean   2.23 sd  1.61 | q01   0.03 q05   0.17 q25   1.20 q50   1.95 q75   2.99 q95   5.23 q99   7.77
+
+(2) FORWARD CLOSING SPEED (m/s) over [t0, t0+0.5 s], NEAREST-to-passer defender fixed at t0; positive = closing on the passer
+-3.0  all computable                     n=  545 mean   1.47 sd  1.65 | q01  -3.29 q05  -0.97 q25   0.49 q50   1.50 q75   2.46 q95   4.14 q99   5.75
+        passer+defender detected t0&t1   n=  505 mean   1.52 sd  1.65 | q01  -3.36 q05  -0.94 q25   0.56 q50   1.55 q75   2.50 q95   4.14 q99   5.75
+        any of the four extrapolated     n=   40 mean   0.84 sd  1.60 | q01  -2.44 q05  -1.88 q25   0.04 q50   0.65 q75   1.76 q95   3.73 q99   4.32
+      share closing < 0 (opening): 15.2%; |closing| > 8 m/s: 0.00%
+-2.5  all computable                     n=  738 mean   1.61 sd  1.67 | q01  -2.46 q05  -1.12 q25   0.54 q50   1.68 q75   2.65 q95   4.27 q99   5.68
+        passer+defender detected t0&t1   n=  686 mean   1.65 sd  1.67 | q01  -2.49 q05  -1.11 q25   0.57 q50   1.71 q75   2.69 q95   4.29 q99   5.74
+        any of the four extrapolated     n=   52 mean   1.18 sd  1.52 | q01  -1.89 q05  -1.16 q25  -0.03 q50   1.11 q75   2.05 q95   3.54 q99   4.43
+      share closing < 0 (opening): 15.2%; |closing| > 8 m/s: 0.00%
+-2.0  all computable                     n= 1014 mean   1.86 sd  1.73 | q01  -2.29 q05  -1.08 q25   0.74 q50   1.87 q75   2.98 q95   4.53 q99   5.60
+        passer+defender detected t0&t1   n=  946 mean   1.88 sd  1.72 | q01  -2.35 q05  -1.08 q25   0.77 q50   1.91 q75   3.00 q95   4.54 q99   5.63
+        any of the four extrapolated     n=   68 mean   1.52 sd  1.73 | q01  -1.44 q05  -1.00 q25   0.22 q50   1.36 q75   2.68 q95   4.31 q99   5.43
+      share closing < 0 (opening): 12.8%; |closing| > 8 m/s: 0.10%
+-1.5  all computable                     n= 1404 mean   2.03 sd  1.83 | q01  -2.67 q05  -1.05 q25   0.80 q50   2.06 q75   3.31 q95   4.86 q99   5.92
+        passer+defender detected t0&t1   n= 1311 mean   2.06 sd  1.83 | q01  -2.73 q05  -1.07 q25   0.87 q50   2.09 q75   3.36 q95   4.88 q99   5.98
+        any of the four extrapolated     n=   93 mean   1.54 sd  1.73 | q01  -1.91 q05  -0.78 q25   0.04 q50   1.55 q75   2.82 q95   4.49 q99   5.06
+      share closing < 0 (opening): 12.1%; |closing| > 8 m/s: 0.00%
+-1.0  all computable                     n= 2016 mean   2.38 sd  1.93 | q01  -2.31 q05  -0.83 q25   1.08 q50   2.44 q75   3.89 q95   5.17 q99   6.44
+        passer+defender detected t0&t1   n= 1920 mean   2.43 sd  1.92 | q01  -2.23 q05  -0.81 q25   1.11 q50   2.48 q75   3.90 q95   5.18 q99   6.43
+        any of the four extrapolated     n=   96 mean   1.56 sd  1.94 | q01  -2.65 q05  -1.06 q25   0.15 q50   1.50 q75   2.62 q95   4.85 q99   5.86
+      share closing < 0 (opening): 10.9%; |closing| > 8 m/s: 0.15%
+-0.5  all computable                     n= 2428 mean   2.36 sd  1.87 | q01  -2.24 q05  -0.63 q25   1.07 q50   2.42 q75   3.73 q95   5.18 q99   6.41
+        passer+defender detected t0&t1   n= 2323 mean   2.41 sd  1.86 | q01  -2.17 q05  -0.61 q25   1.14 q50   2.47 q75   3.75 q95   5.22 q99   6.43
+        any of the four extrapolated     n=  105 mean   1.10 sd  1.63 | q01  -2.86 q05  -1.43 q25   0.07 q50   0.98 q75   2.24 q95   3.71 q99   5.01
+      share closing < 0 (opening): 10.2%; |closing| > 8 m/s: 0.12%
+
+(2) FORWARD CLOSING SPEED (m/s) over [t0, t0+0.5 s], LANE-defining defender fixed at t0; positive = closing on the passer
+-3.0  all computable                     n=  545 mean   1.40 sd  1.71 | q01  -3.24 q05  -1.20 q25   0.39 q50   1.39 q75   2.42 q95   4.31 q99   5.85
+        passer+defender detected t0&t1   n=  459 mean   1.43 sd  1.68 | q01  -3.37 q05  -1.10 q25   0.40 q50   1.39 q75   2.44 q95   4.31 q99   5.54
+        any of the four extrapolated     n=   86 mean   1.24 sd  1.87 | q01  -2.89 q05  -1.89 q25   0.22 q50   1.36 q75   2.24 q95   4.27 q99   5.89
+      share closing < 0 (opening): 17.4%; |closing| > 8 m/s: 0.00%
+-2.5  all computable                     n=  738 mean   1.59 sd  1.67 | q01  -2.45 q05  -1.02 q25   0.46 q50   1.56 q75   2.63 q95   4.40 q99   5.48
+        passer+defender detected t0&t1   n=  628 mean   1.63 sd  1.67 | q01  -2.46 q05  -0.98 q25   0.52 q50   1.60 q75   2.68 q95   4.44 q99   5.57
+        any of the four extrapolated     n=  110 mean   1.33 sd  1.69 | q01  -1.96 q05  -1.32 q25   0.12 q50   1.29 q75   2.27 q95   4.34 q99   5.11
+      share closing < 0 (opening): 16.1%; |closing| > 8 m/s: 0.14%
+-2.0  all computable                     n= 1014 mean   1.74 sd  1.70 | q01  -2.03 q05  -1.11 q25   0.62 q50   1.71 q75   2.93 q95   4.48 q99   5.74
+        passer+defender detected t0&t1   n=  876 mean   1.78 sd  1.70 | q01  -2.09 q05  -1.05 q25   0.66 q50   1.77 q75   2.95 q95   4.51 q99   5.75
+        any of the four extrapolated     n=  138 mean   1.48 sd  1.68 | q01  -1.64 q05  -1.26 q25   0.32 q50   1.50 q75   2.63 q95   4.12 q99   4.82
+      share closing < 0 (opening): 14.4%; |closing| > 8 m/s: 0.10%
+-1.5  all computable                     n= 1404 mean   1.85 sd  1.80 | q01  -2.42 q05  -1.08 q25   0.65 q50   1.76 q75   3.08 q95   4.71 q99   5.96
+        passer+defender detected t0&t1   n= 1208 mean   1.88 sd  1.82 | q01  -2.44 q05  -1.24 q25   0.69 q50   1.81 q75   3.15 q95   4.75 q99   5.98
+        any of the four extrapolated     n=  196 mean   1.67 sd  1.68 | q01  -1.90 q05  -0.80 q25   0.44 q50   1.56 q75   2.75 q95   4.49 q99   5.67
+      share closing < 0 (opening): 14.5%; |closing| > 8 m/s: 0.00%
+-1.0  all computable                     n= 2016 mean   2.06 sd  1.85 | q01  -2.17 q05  -0.86 q25   0.83 q50   2.01 q75   3.38 q95   5.04 q99   6.22
+        passer+defender detected t0&t1   n= 1777 mean   2.11 sd  1.85 | q01  -2.14 q05  -0.81 q25   0.88 q50   2.04 q75   3.43 q95   5.06 q99   6.24
+        any of the four extrapolated     n=  239 mean   1.71 sd  1.85 | q01  -2.57 q05  -0.96 q25   0.37 q50   1.73 q75   2.84 q95   4.62 q99   6.02
+      share closing < 0 (opening): 12.6%; |closing| > 8 m/s: 0.10%
+-0.5  all computable                     n= 2428 mean   2.07 sd  1.86 | q01  -2.12 q05  -0.94 q25   0.81 q50   1.99 q75   3.39 q95   5.13 q99   6.32
+        passer+defender detected t0&t1   n= 2196 mean   2.12 sd  1.86 | q01  -2.09 q05  -0.90 q25   0.84 q50   2.07 q75   3.44 q95   5.14 q99   6.37
+        any of the four extrapolated     n=  232 mean   1.60 sd  1.83 | q01  -2.42 q05  -1.20 q25   0.34 q50   1.56 q75   2.79 q95   4.78 q99   5.55
+      share closing < 0 (opening): 13.5%; |closing| > 8 m/s: 0.08%
+
+(3) PRECISION SCALE (marginal only; no association computed). For a standardised exposure, SE of a slope is about SD(y)/sqrt(n) before clustering.
+    Clustering inflation across 20 matches is not estimated here. Rows: nearest-defender closing, in-possession valid snapshots.
+-3.0  n=  545  SD(closing) 1.65 m/s  SD/sqrt(n) 0.071  2.8x 0.198 m/s per SD of clearance (design effect 1)
+-2.5  n=  738  SD(closing) 1.67 m/s  SD/sqrt(n) 0.061  2.8x 0.172 m/s per SD of clearance (design effect 1)
+-2.0  n= 1014  SD(closing) 1.73 m/s  SD/sqrt(n) 0.054  2.8x 0.152 m/s per SD of clearance (design effect 1)
+-1.5  n= 1404  SD(closing) 1.83 m/s  SD/sqrt(n) 0.049  2.8x 0.137 m/s per SD of clearance (design effect 1)
+-1.0  n= 2016  SD(closing) 1.93 m/s  SD/sqrt(n) 0.043  2.8x 0.120 m/s per SD of clearance (design effect 1)
+-0.5  n= 2428  SD(closing) 1.87 m/s  SD/sqrt(n) 0.038  2.8x 0.106 m/s per SD of clearance (design effect 1)
+
+(4) TIMING MARGINAL (no association): how long the passer has held the ball at each anchor, valid snapshots, all rows
+-3.0  possession age at t0 (s)           n= 2584 mean  -0.96 sd  1.81 | q01  -3.00 q05  -3.00 q25  -2.00 q50  -1.45 q75  -0.30 q95   2.20 q99   4.72
+-2.5  possession age at t0 (s)           n= 2603 mean  -0.46 sd  1.81 | q01  -2.50 q05  -2.50 q25  -1.50 q50  -1.00 q75   0.20 q95   2.70 q99   5.20
+-2.0  possession age at t0 (s)           n= 2621 mean   0.04 sd  1.84 | q01  -2.00 q05  -2.00 q25  -1.00 q50  -0.50 q75   0.70 q95   3.20 q99   5.78
+-1.5  possession age at t0 (s)           n= 2637 mean   0.54 sd  1.85 | q01  -1.50 q05  -1.50 q25  -0.50 q50   0.00 q75   1.20 q95   3.70 q99   6.30
+-1.0  possession age at t0 (s)           n= 2648 mean   1.04 sd  1.86 | q01  -1.00 q05  -1.00 q25   0.00 q50   0.50 q75   1.70 q95   4.20 q99   6.91
+-0.5  possession age at t0 (s)           n= 2656 mean   1.54 sd  1.86 | q01  -0.50 q05  -0.50 q25   0.50 q50   1.00 q75   2.12 q95   4.70 q99   7.39

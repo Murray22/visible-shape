@@ -1,0 +1,37 @@
+{
+  "name": "visible-shape-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-minute competition video for the VISIBLE_SHAPE entry (Remotion)",
+  "license": "MIT",
+  "scripts": {
+    "data": "mkdir -p public/data && cp ../outputs/media/*.json public/data/ && cp ../explorer/out/explorer_1440x900.png public/data/ && node checks/make-masks.mjs",
+    "dev": "npm run data && remotion studio src/index.ts",
+    "typecheck": "tsc",
+    "narration": "node checks/make-narration.mjs",
+    "check": "npm run data && node checks/run.mjs",
+    "animatic": "npm run data && remotion render src/index.ts Main out/animatic.mp4 --scale=0.5 --concurrency=2 --crf=26",
+    "silent": "npm run data && remotion render src/index.ts Main out/silent_cut.mp4 --concurrency=2 --crf=18",
+    "animatic3": "npm run data && remotion render src/index.ts Main3 out/animatic3.mp4 --scale=0.5 --concurrency=2 --crf=26",
+    "silent3": "npm run data && remotion render src/index.ts Main3 out/silent_cut_3min.mp4 --concurrency=2 --crf=18",
+    "retime": "node checks/retime.mjs",
+    "test:retime": "node --test checks/retime.test.mjs",
+    "final3": "npm run data && remotion render src/index.ts Main3 out/final_3min.mp4 --concurrency=2 --crf=18"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.2.5",
+    "@fontsource/ibm-plex-sans": "5.2.5",
+    "@remotion/bundler": "4.0.525",
+    "@remotion/cli": "4.0.525",
+    "@remotion/renderer": "4.0.525",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.525"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "playwright-core": "1.52.0",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

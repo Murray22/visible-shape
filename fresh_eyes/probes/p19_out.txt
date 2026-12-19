@@ -1,0 +1,2 @@
+pose frames 309 player entries 9888 with joints 4953 (0.501) detected flag true 4973 joints present & detected 4953
+joints per player entry (median) 29.0  p90_mae_cm median 11.3 p90 18.9 p99 33.6

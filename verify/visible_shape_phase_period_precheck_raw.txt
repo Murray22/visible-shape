@@ -1,0 +1,63 @@
+VISIBLE_SHAPE orientation pre-check (2026-11-18, before any fix; DESCRIPTIVE ONLY, no shape error is computed).
+
+## Totals by frame set (P = phase period differs from tracking period; G = phase attacking_side disagrees with the goalkeepers)
+set         frames      P      G    P&G    P|G  G not P  P not G  no GK listed
+inplay      630971    741    712    712    741        0       29         10593
+fullview    101522    155    155    155    155        0        0             0
+truth         9576     16     16     16     16        0        0             0
+donors       59461     60     60     60     60        0        0             0
+observed     44505     66     66     66     66        0        0             0
+realmix      44505     66     66     66     66        0        0             0
+d1           34929     50     50     50     50        0        0             0
+
+## By third (ball a as oriented by the phase; frames / P / G / P|G)
+inplay: own 164517 / 194 / 194 / 194 ; middle 280690 / 406 / 406 / 406 ; opponent 175171 / 112 / 112 / 112 ; no ball 10593 / 29 / 0 / 29
+fullview: own 34387 / 29 / 29 / 29 ; middle 61414 / 126 / 126 / 126 ; opponent 5721 / 0 / 0 / 0 ; no ball 0 / 0 / 0 / 0
+truth: own 3413 / 3 / 3 / 3 ; middle 6163 / 13 / 13 / 13 ; opponent 0 / 0 / 0 / 0 ; no ball 0 / 0 / 0 / 0
+donors: own 16088 / 19 / 19 / 19 ; middle 27193 / 31 / 31 / 31 ; opponent 16180 / 10 / 10 / 10 ; no ball 0 / 0 / 0 / 0
+observed: own 16460 / 19 / 19 / 19 ; middle 28045 / 47 / 47 / 47 ; opponent 0 / 0 / 0 / 0 ; no ball 0 / 0 / 0 / 0
+realmix: own 16460 / 19 / 19 / 19 ; middle 28045 / 47 / 47 / 47 ; opponent 0 / 0 / 0 / 0 ; no ball 0 / 0 / 0 / 0
+d1: own 13047 / 16 / 16 / 16 ; middle 21882 / 34 / 34 / 34 ; opponent 0 / 0 / 0 / 0 ; no ball 0 / 0 / 0 / 0
+
+## By match (P / G / P|G), matches with any
+inplay: 1874553 32/20/32 ; 1886347 24/24/24 ; 1899585 2/2/2 ; 1925299 76/76/76 ; 1927964 38/38/38 ; 1953632 58/58/58 ; 1986691 65/65/65 ; 1996435 63/63/63 ; 1996436 27/27/27 ; 2006229 14/14/14 ; 2006363 185/185/185 ; 2007448 17/0/17 ; 2007721 50/50/50 ; 2010085 90/90/90
+fullview: 1927964 11/11/11 ; 1953632 12/12/12 ; 1986691 46/46/46 ; 1996435 62/62/62 ; 1996436 12/12/12 ; 2006363 10/10/10 ; 2010085 2/2/2
+truth: 1927964 1/1/1 ; 1953632 1/1/1 ; 1986691 5/5/5 ; 1996435 6/6/6 ; 1996436 1/1/1 ; 2006363 2/2/2
+donors: 1886347 3/3/3 ; 1899585 1/1/1 ; 1925299 8/8/8 ; 1927964 2/2/2 ; 1953632 3/3/3 ; 1986691 5/5/5 ; 1996435 6/6/6 ; 1996436 1/1/1 ; 2006363 19/19/19 ; 2007721 5/5/5 ; 2010085 7/7/7
+observed: 1874553 2/2/2 ; 1886347 3/3/3 ; 1899585 1/1/1 ; 1925299 8/8/8 ; 1927964 4/4/4 ; 1953632 6/6/6 ; 1986691 7/7/7 ; 1996435 7/7/7 ; 1996436 3/3/3 ; 2006229 2/2/2 ; 2006363 9/9/9 ; 2007721 5/5/5 ; 2010085 9/9/9
+realmix: 1874553 2/2/2 ; 1886347 3/3/3 ; 1899585 1/1/1 ; 1925299 8/8/8 ; 1927964 4/4/4 ; 1953632 6/6/6 ; 1986691 7/7/7 ; 1996435 7/7/7 ; 1996436 3/3/3 ; 2006229 2/2/2 ; 2006363 9/9/9 ; 2007721 5/5/5 ; 2010085 9/9/9
+d1: 1874553 2/2/2 ; 1886347 3/3/3 ; 1899585 1/1/1 ; 1925299 8/8/8 ; 1927964 3/3/3 ; 1953632 5/5/5 ; 1986691 2/2/2 ; 1996435 1/1/1 ; 1996436 2/2/2 ; 2006229 2/2/2 ; 2006363 7/7/7 ; 2007721 5/5/5 ; 2010085 9/9/9
+
+## Period-mismatch spans (unthinned in-play defending frames): match, first-last frame, phase period(s), tracking period(s), frames, of which G, of which no GK listed
+1874553 29000-29031 phase [1] tracking [2] n 32 G 20 noGK 12
+1886347 27800-27823 phase [1] tracking [2] n 24 G 24 noGK 0
+1899585 29770-29771 phase [1] tracking [2] n 2 G 2 noGK 0
+1925299 30250-30325 phase [1] tracking [2] n 76 G 76 noGK 0
+1927964 28390-28427 phase [1] tracking [2] n 38 G 38 noGK 0
+1953632 28980-29037 phase [1] tracking [2] n 58 G 58 noGK 0
+1986691 27790-27854 phase [1] tracking [2] n 65 G 65 noGK 0
+1996435 28030-28092 phase [1] tracking [2] n 63 G 63 noGK 0
+1996436 30150-30176 phase [1] tracking [2] n 27 G 27 noGK 0
+2006229 28490-28503 phase [1] tracking [2] n 14 G 14 noGK 0
+2006363 28960-29144 phase [1] tracking [2] n 185 G 185 noGK 0
+2007448 28540-28556 phase [1] tracking [2] n 17 G 0 noGK 17
+2007721 27720-27769 phase [1] tracking [2] n 50 G 50 noGK 0
+2010085 29450-29539 phase [1] tracking [2] n 90 G 90 noGK 0
+
+## Truth-sample frames with P or G: match, frame, defending team, phase period, tracking period, phase g, goalkeeper g, third (as oriented), ball a, line height (as oriented)
+1927964 28420 team 867 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 41.8 LH 55.32
+1953632 29030 team 2380 phase-period 1 tracking-period 2 g +1 gk -1 own ball_a 21.7 LH 45.56
+1986691 27790 team 4177 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 53.1 LH 53.06
+1986691 27800 team 4177 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 52.5 LH 52.79
+1986691 27810 team 4177 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 52.4 LH 52.75
+1986691 27820 team 4177 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 52.5 LH 52.78
+1986691 27830 team 4177 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 52.2 LH 52.68
+1996435 28040 team 866 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 52.6 LH 55.96
+1996435 28050 team 866 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 52.5 LH 55.92
+1996435 28060 team 866 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 52.2 LH 55.86
+1996435 28070 team 866 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 39.2 LH 55.04
+1996435 28080 team 866 phase-period 1 tracking-period 2 g +1 gk -1 own ball_a 34.1 LH 53.91
+1996435 28090 team 866 phase-period 1 tracking-period 2 g +1 gk -1 own ball_a 34.2 LH 53.66
+1996436 30170 team 4177 phase-period 1 tracking-period 2 g +1 gk -1 middle ball_a 54.6 LH 52.02
+2006363 28970 team 868 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 40.8 LH 55.19
+2006363 29020 team 868 phase-period 1 tracking-period 2 g -1 gk +1 middle ball_a 56.6 LH 54.34

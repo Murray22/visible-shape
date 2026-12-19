@@ -1,0 +1,198 @@
+VISIBLE_SHAPE run; spec commit c7cc961; orientation: goalkeeper (spec flaw note 2026-11-18)
+
+== SAMPLE CHAIN ==
+orientation goalkeeper: in-play defending frames whose phase period differs from the tracking period: dropped 29, oriented by the goalkeepers 712, kept as the phase says 0
+1 in-play defending frames                   630942  expected   630971  dev 0.0046%
+2 with exactly 10 outfield defenders         630941  expected   630970  dev 0.0046%
+3 full view                                  101522  expected   101522  dev 0.0000%
+4 thinned (frame%10==0)                       10145  expected    10145  dev 0.0000%
+5 primary region (ball a < 2L/3)               9573  expected     9576  dev 0.0313%
+donor pool                                    59461  expected    59461  dev 0.0000%
+matches 20 ; team-matches 40 ; teams 13
+ANCHOR CHECK: PASS (all within 0.5%)
+SELF-TESTS: masked-measure code equals probe measures with nothing hidden (LH, W, DP, AREA): PASS
+sigma_LH = 3.0341 (variance component) ; variance-component between-team SD 3.0341 ; ICC(1) 0.418 ; SD of team means 3.9004
+sigma_W = 1.1785 (FALLBACK: SD of 13 team means) ; variance-component between-team SD 0.0000 ; ICC(1) 0.000 ; SD of team means 1.1785
+sigma_DP = 1.0916 (variance component) ; variance-component between-team SD 1.0916 ; ICC(1) 0.285 ; SD of team means 1.7053
+sigma_AREA = 23.4433 (variance component) ; variance-component between-team SD 23.4433 ; ICC(1) 0.081 ; SD of team means 58.0471
+
+== MAIN LOMO RUN (20 folds, 4 measures) ==
+[main] done in 900s ; test rows 47865 ; fallback (<20 donors) frames 3
+non-finite (frame, mask) rows: 0 of 47865
+share of test masks with fewer visible than the measure needs: LH (<1 visible) 0.0029, W (<2 visible) 0.0100, DP (<2 visible) 0.0100, AREA (<3 visible) 0.0258
+hidden-count distribution of test masks (0..10): 0.313 0.188 0.147 0.120 0.090 0.054 0.036 0.026 0.016 0.007 0.003
+SELF-TEST: V and F equal the full-view value on masks hiding nobody (all 4 measures): PASS
+
+== PRIMARY ==
+PRIMARY Delta = RMSE(E) - RMSE(F), line height: -1.7620 m  95% CI [-1.9183, -1.5821]  SE 0.0866  MDE(2.8xSE) 0.2424  p 0.0005
+  as share of sigma_LH (3.034 m): Delta/sigma = -0.5807 ; CI [-0.6323, -0.5214]
+  matches where RMSE(E) < RMSE(F): 20 of 20
+  DETECTED (improvement) ; MATERIAL (CI upper -1.5821 < -0.25 sigma = -0.7585)
+
+== DESCRIPTIVE ERROR TABLE (pooled held-out, all test masks): measure | method | bias [CI] | RMSE [CI] | RMSE / sigma ==
+LH   V | bias +3.423 [+2.802, +4.001] m | RMSE 6.566 [5.773, 7.219] m | RMSE/sigma 2.164
+LH   F | bias +0.116 [-0.049, +0.295] m | RMSE 3.513 [3.261, 3.737] m | RMSE/sigma 1.158
+LH   B | bias +0.028 [-0.541, +0.575] m | RMSE 5.397 [5.168, 5.606] m | RMSE/sigma 1.779
+LH   E | bias +0.008 [-0.131, +0.154] m | RMSE 1.751 [1.659, 1.835] m | RMSE/sigma 0.577
+W    V | bias -3.582 [-4.070, -3.080] m | RMSE 7.506 [6.712, 8.220] m | RMSE/sigma 6.369
+W    F | bias -0.910 [-1.144, -0.625] m | RMSE 3.879 [3.698, 4.064] m | RMSE/sigma 3.292
+W    B | bias -0.035 [-0.861, +0.843] m | RMSE 5.892 [5.626, 6.226] m | RMSE/sigma 4.999
+W    E | bias +0.001 [-0.263, +0.289] m | RMSE 3.297 [3.135, 3.473] m | RMSE/sigma 2.798
+DP   V | bias -4.550 [-4.936, -4.052] m | RMSE 7.573 [7.009, 7.999] m | RMSE/sigma 6.938
+DP   F | bias -0.485 [-0.722, -0.225] m | RMSE 5.192 [4.958, 5.474] m | RMSE/sigma 4.757
+DP   B | bias -0.004 [-0.435, +0.468] m | RMSE 4.620 [4.481, 4.759] m | RMSE/sigma 4.232
+DP   E | bias -0.015 [-0.257, +0.244] m | RMSE 2.749 [2.637, 2.874] m | RMSE/sigma 2.519
+AREA V | bias -172.719 [-193.531, -149.817] m2 | RMSE 258.912 [231.796, 281.944] m2 | RMSE/sigma 11.044
+AREA F | bias -43.266 [-49.933, -34.641] m2 | RMSE 141.863 [130.632, 150.430] m2 | RMSE/sigma 6.051
+AREA B | bias -0.639 [-18.816, +18.301] m2 | RMSE 149.145 [141.329, 156.333] m2 | RMSE/sigma 6.362
+AREA E | bias -0.355 [-8.721, +8.536] m2 | RMSE 87.829 [81.433, 93.914] m2 | RMSE/sigma 3.746
+
+DESCRIPTIVE BY HIDDEN COUNT (RMSE [CI]; n masks) -- per measure and method
+LH   hidden=0 n=14990 | V 0.000 [0.000,0.000] bias +0.000 | F 0.000 [0.000,0.000] bias +0.000 | B 4.266 [4.091,4.442] bias -0.082 | E 0.453 [0.416,0.489] bias +0.270
+LH   hidden=1 n=9010 | V 1.144 [1.056,1.230] bias +0.675 | F 0.940 [0.875,1.003] bias +0.080 | B 4.830 [4.665,5.034] bias -0.568 | E 0.850 [0.825,0.877] bias +0.153
+LH   hidden=2 n=7015 | V 2.811 [2.592,3.000] bias +1.876 | F 2.059 [1.938,2.166] bias +0.090 | B 5.386 [5.168,5.585] bias -0.967 | E 1.237 [1.201,1.272] bias -0.192
+LH   hidden=3 n=5763 | V 5.631 [5.307,5.903] bias +4.250 | F 3.853 [3.665,4.037] bias -0.236 | B 5.818 [5.609,6.068] bias -0.965 | E 1.689 [1.616,1.761] bias -0.606
+LH   hidden=4 n=4295 | V 9.002 [8.319,9.501] bias +7.398 | F 5.369 [5.049,5.662] bias -0.870 | B 6.275 [5.995,6.567] bias -0.015 | E 2.158 [2.037,2.287] bias -0.699
+LH   hidden=5+ n=6792 | V 14.688 [13.836,15.247] bias +13.009 | F 7.112 [6.893,7.336] bias +1.368 | B 7.113 [6.738,7.433] bias +2.961 | E 3.639 [3.412,3.868] bias +0.409
+W    hidden=0 n=14990 | V 0.000 [0.000,0.000] bias +0.000 | F 0.000 [0.000,0.000] bias +0.000 | B 5.726 [5.483,6.039] bias +0.907 | E 0.678 [0.636,0.722] bias -0.198
+W    hidden=1 n=9010 | V 3.167 [2.872,3.505] bias -1.433 | F 2.750 [2.532,3.009] bias -0.434 | B 5.814 [5.501,6.186] bias -0.046 | E 2.419 [2.214,2.664] bias -0.144
+W    hidden=2 n=7015 | V 4.500 [4.254,4.720] bias -2.434 | F 3.803 [3.510,4.123] bias -0.814 | B 5.906 [5.600,6.258] bias -0.454 | E 3.257 [3.014,3.515] bias +0.154
+W    hidden=3 n=5763 | V 6.034 [5.746,6.279] bias -3.830 | F 4.866 [4.605,5.204] bias -1.140 | B 6.220 [5.888,6.643] bias -0.810 | E 4.127 [3.891,4.458] bias +0.338
+W    hidden=4 n=4295 | V 7.935 [7.535,8.293] bias -5.751 | F 5.471 [5.157,5.836] bias -1.539 | B 6.035 [5.678,6.535] bias -0.384 | E 4.663 [4.369,5.033] bias +0.568
+W    hidden=5+ n=6792 | V 17.090 [16.096,17.877] bias -13.939 | F 6.485 [6.195,6.861] bias -3.058 | B 5.961 [5.536,6.466] bias -0.790 | E 5.354 [5.113,5.694] bias -0.170
+DP   hidden=0 n=14990 | V 0.000 [0.000,0.000] bias +0.000 | F 0.000 [0.000,0.000] bias +0.000 | B 4.192 [4.000,4.412] bias +1.422 | E 1.084 [1.035,1.137] bias +0.145
+DP   hidden=1 n=9010 | V 4.877 [4.432,5.221] bias -2.961 | F 4.936 [4.586,5.421] bias -0.660 | B 4.525 [4.306,4.733] bias -0.701 | E 2.827 [2.587,3.060] bias -0.268
+DP   hidden=2 n=7015 | V 6.445 [6.119,6.799] bias -4.384 | F 6.135 [5.650,6.915] bias -0.903 | B 4.871 [4.637,5.090] bias -1.327 | E 3.055 [2.916,3.210] bias +0.143
+DP   hidden=3 n=5763 | V 7.713 [7.357,8.050] bias -5.802 | F 6.717 [6.365,7.118] bias -0.833 | B 4.924 [4.670,5.175] bias -1.220 | E 3.153 [3.002,3.316] bias +0.163
+DP   hidden=4 n=4295 | V 9.837 [9.328,10.291] bias -8.393 | F 7.230 [6.864,7.592] bias -0.265 | B 4.848 [4.623,5.118] bias -0.692 | E 3.258 [3.042,3.513] bias -0.276
+DP   hidden=5+ n=6792 | V 14.767 [14.157,15.233] bias -13.381 | F 6.888 [6.658,7.161] bias -0.738 | B 4.953 [4.735,5.201] bias +0.605 | E 3.910 [3.721,4.168] bias -0.181
+AREA hidden=0 n=14990 | V 0.000 [0.000,0.000] bias +0.000 | F 0.000 [0.000,0.000] bias +0.000 | B 127.901 [122.477,133.995] bias +42.327 | E 22.045 [21.111,22.999] bias +4.069
+AREA hidden=1 n=9010 | V 103.796 [99.041,107.951] bias -88.756 | F 85.766 [80.430,91.278] bias -31.049 | B 135.692 [129.790,142.790] bias -8.115 | E 52.121 [49.928,54.868] bias +8.516
+AREA hidden=2 n=7015 | V 200.538 [191.598,209.555] bias -176.305 | F 146.425 [137.884,155.045] bias -64.401 | B 152.252 [143.599,160.176] bias -35.437 | E 80.061 [75.836,85.125] bias +2.150
+AREA hidden=3 n=5763 | V 294.506 [279.066,306.193] bias -266.753 | F 196.776 [184.368,207.553] bias -77.964 | B 168.467 [155.112,179.693] bias -43.253 | E 102.197 [96.671,106.843] bias -12.404
+AREA hidden=4 n=4295 | V 376.832 [354.935,394.800] bias -349.307 | F 216.521 [205.750,225.826] bias -64.725 | B 170.416 [158.683,180.959] bias -27.531 | E 118.137 [110.397,126.083] bias -18.558
+AREA hidden=5+ n=6792 | V 503.190 [472.858,525.471] bias -470.135 | F 217.772 [207.168,225.256] bias -90.118 | B 172.752 [160.233,186.779] bias +3.555 | E 159.304 [150.459,167.582] bias -2.742
+
+== SECONDARIES (BH, q = 0.05, across S1..S7) ==
+S1 LH RMSE(E) - RMSE(V): -4.8151 m  95% CI [-5.4058, -4.0731]  SE 0.3413  MDE(2.8xSE) 0.9555  p 0.0005
+S2 LH RMSE(E) - RMSE(B): -3.6465 m  95% CI [-3.8120, -3.4716]  SE 0.0853  MDE(2.8xSE) 0.2389  p 0.0005
+S3 W RMSE(E) - RMSE(V): -4.2085 m  95% CI [-4.8479, -3.4436]  SE 0.3605  MDE(2.8xSE) 1.0093  p 0.0005
+S4 DP RMSE(E) - RMSE(V): -4.8240 m  95% CI [-5.2496, -4.2953]  SE 0.2447  MDE(2.8xSE) 0.6853  p 0.0005
+S5 AREA RMSE(E) - RMSE(V): -171.0838 m2  95% CI [-189.4802, -149.2307]  SE 10.0584  MDE(2.8xSE) 28.1634  p 0.0005
+S6 LH RMSE(E) - RMSE(F), >=3 hidden: -2.9895 m  95% CI [-3.1546, -2.8049]  SE 0.0884  MDE(2.8xSE) 0.2477  p 0.0005
+S7 LH RMSE(F) - RMSE(V): -3.0531 m  95% CI [-3.5167, -2.4906]  SE 0.2620  MDE(2.8xSE) 0.7335  p 0.0005
+BH step-up at q=0.05: largest rank with p <= 0.05*rank/7 is 7
+  S1 LH RMSE(E) - RMSE(V)            p 0.0005  BH threshold 0.0071  REJECT (detected)
+  S2 LH RMSE(E) - RMSE(B)            p 0.0005  BH threshold 0.0143  REJECT (detected)
+  S3 W RMSE(E) - RMSE(V)             p 0.0005  BH threshold 0.0214  REJECT (detected)
+  S4 DP RMSE(E) - RMSE(V)            p 0.0005  BH threshold 0.0286  REJECT (detected)
+  S5 AREA RMSE(E) - RMSE(V)          p 0.0005  BH threshold 0.0357  REJECT (detected)
+  S6 LH RMSE(E) - RMSE(F), >=3 hidden p 0.0005  BH threshold 0.0429  REJECT (detected)
+  S7 LH RMSE(F) - RMSE(V)            p 0.0005  BH threshold 0.0500  REJECT (detected)
+  S1 LH RMSE(E) - RMSE(V): as share of its sigma (3.034): -1.5870
+  S2 LH RMSE(E) - RMSE(B): as share of its sigma (3.034): -1.2018
+  S3 W RMSE(E) - RMSE(V): as share of its sigma (1.179): -3.5711
+  S4 DP RMSE(E) - RMSE(V): as share of its sigma (1.092): -4.4193
+  S5 AREA RMSE(E) - RMSE(V): as share of its sigma (23.443): -7.2978
+  S6 LH RMSE(E) - RMSE(F), >=3 hidden: as share of its sigma (3.034): -0.9853
+  S7 LH RMSE(F) - RMSE(V): as share of its sigma (3.034): -1.0063
+
+== T1 TRANSPORT CHECK: mean hidden defenders, masks on full-view targets minus observed over all thinned in-play defending frames ==
+own third: simulated 1.305 ; observed 2.033 ; diff -0.728 [-0.961, -0.502] -> LOWER BOUND (simulated more than 0.5 below observed)
+middle third: simulated 2.522 ; observed 2.457 ; diff +0.064 [-0.395, +0.450] -> within 0.5: no flag
+
+== D2 HETEROGENEITY (primary = E-F, S1 = E-V, S7 = F-V; LH) ==
+PRIMARY E-F  own third      n=17050  -0.0126 [-0.1318, +0.1128]
+PRIMARY E-F  middle third   n=30815  -2.3367 [-2.4539, -2.2077]
+PRIMARY E-F  hidden=0       n=14990  +0.4532 [+0.4163, +0.4892]
+PRIMARY E-F  hidden=1       n=9010   -0.0900 [-0.1437, -0.0310]
+PRIMARY E-F  hidden=2       n=7015   -0.8225 [-0.9515, -0.6846]
+PRIMARY E-F  hidden=3       n=5763   -2.1635 [-2.3566, -1.9595]
+PRIMARY E-F  hidden=4       n=4295   -3.2108 [-3.5828, -2.8235]
+PRIMARY E-F  hidden=5+      n=6792   -3.4731 [-3.6184, -3.3172]
+PRIMARY E-F  per-match deltas (match id: delta): 1874553:-1.499 1886347:-1.328 1899585:-1.364 1925299:-1.534 1927964:-2.275 1953632:-2.167 1959846:-1.882 1986691:-2.042 1996435:-1.816 1996436:-1.576 2006229:-2.094 2006363:-1.802 2007448:-1.116 2007721:-1.522 2010085:-1.074 2011166:-0.406 2013725:-1.797 2015213:-2.258 2016236:-1.410 2017461:-1.644
+PRIMARY E-F  matches with delta < 0: 20 of 20
+PRIMARY E-F  drop-one-match range: -1.7879 to -1.7107
+S1 E-V       own third      n=17050  -0.8864 [-1.1284, -0.6338]
+S1 E-V       middle third   n=30815  -6.0916 [-6.5898, -5.4174]
+S1 E-V       hidden=0       n=14990  +0.4532 [+0.4163, +0.4892]
+S1 E-V       hidden=1       n=9010   -0.2944 [-0.3813, -0.2065]
+S1 E-V       hidden=2       n=7015   -1.5747 [-1.7872, -1.3438]
+S1 E-V       hidden=3       n=5763   -3.9419 [-4.2266, -3.5948]
+S1 E-V       hidden=4       n=4295   -6.8438 [-7.4260, -6.0738]
+S1 E-V       hidden=5+      n=6792   -11.0497 [-11.6933, -10.1041]
+S1 E-V       per-match deltas (match id: delta): 1874553:-3.450 1886347:-3.044 1899585:-3.198 1925299:-3.797 1927964:-6.607 1953632:-6.713 1959846:-4.062 1986691:-5.075 1996435:-5.367 1996436:-4.475 2006229:-6.107 2006363:-2.772 2007448:-3.044 2007721:-4.035 2010085:-2.455 2011166:-1.918 2013725:-5.797 2015213:-5.921 2016236:-2.906 2017461:-3.690
+S1 E-V       matches with delta < 0: 20 of 20
+S1 E-V       drop-one-match range: -4.9120 to -4.6224
+S7 F-V       own third      n=17050  -0.8737 [-1.1061, -0.6357]
+S7 F-V       middle third   n=30815  -3.7549 [-4.1908, -3.1662]
+S7 F-V       hidden=0       n=14990  +0.0000 [+0.0000, +0.0000]
+S7 F-V       hidden=1       n=9010   -0.2044 [-0.2563, -0.1463]
+S7 F-V       hidden=2       n=7015   -0.7522 [-0.8518, -0.6399]
+S7 F-V       hidden=3       n=5763   -1.7784 [-1.9863, -1.5172]
+S7 F-V       hidden=4       n=4295   -3.6331 [-4.0168, -3.1012]
+S7 F-V       hidden=5+      n=6792   -7.5766 [-8.1977, -6.6820]
+S7 F-V       per-match deltas (match id: delta): 1874553:-1.951 1886347:-1.717 1899585:-1.834 1925299:-2.263 1927964:-4.333 1953632:-4.546 1959846:-2.180 1986691:-3.034 1996435:-3.551 1996436:-2.900 2006229:-4.013 2006363:-0.970 2007448:-1.928 2007721:-2.512 2010085:-1.380 2011166:-1.512 2013725:-4.000 2015213:-3.662 2016236:-1.496 2017461:-2.047
+S7 F-V       matches with delta < 0: 20 of 20
+S7 F-V       drop-one-match range: -3.1246 to -2.8987
+
+== D6 chosen lambda per fold (held-out match: LH W DP AREA) ==
+1874553: 0.0001 0.01 0.0001 0.001
+1886347: 0.0001 0.01 0.0001 0.001
+1899585: 0.0001 0.01 0.0001 0.001
+1925299: 0.0001 0.01 0.0001 0.001
+1927964: 0.0001 0.01 0.0001 0.001
+1953632: 0.0001 0.01 0.0001 0.001
+1959846: 0.0001 0.01 0.0001 0.001
+1986691: 0.0001 0.01 0.0001 0.001
+1996435: 0.0001 0.01 0.0001 0.001
+1996436: 0.0001 0.01 0.0001 0.001
+2006229: 0.0001 0.01 0.0001 0.001
+2006363: 0.0001 0.01 0.0001 0.001
+2007448: 0.0001 0.01 0.0001 0.001
+2007721: 0.0001 0.01 0.0001 0.001
+2010085: 0.0001 0.01 0.0001 0.001
+2011166: 0.0001 0.01 0.0001 0.001
+2013725: 0.0001 0.01 0.0001 0.001
+2015213: 0.0001 0.01 0.0001 0.001
+2016236: 0.0001 0.01 0.0001 0.001
+2017461: 0.0001 0.01 0.0001 0.001
+lambda counts LH: {0.0001: 20, 0.001: 0, 0.01: 0, 0.1: 0}
+lambda counts W: {0.0001: 0, 0.001: 0, 0.01: 20, 0.1: 0}
+lambda counts DP: {0.0001: 20, 0.001: 0, 0.01: 0, 0.1: 0}
+lambda counts AREA: {0.0001: 0, 0.001: 20, 0.01: 0, 0.1: 0}
+
+== D3 MASK SENSITIVITY (LH only) ==
+[D3a seed 20261010] done in 195s ; test rows 47865 ; fallback (<20 donors) frames 3
+D3a seed 20261010 primary Delta = RMSE(E) - RMSE(F): -1.7289 m  95% CI [-1.8918, -1.5522]  SE 0.0886  MDE(2.8xSE) 0.2481  p 0.0005 ; S1-type E-V -4.8483
+[D3b radius 5 m] done in 256s ; test rows 47865 ; fallback (<20 donors) frames 0
+D3b radius 5 m primary Delta = RMSE(E) - RMSE(F): -1.7693 m  95% CI [-1.9267, -1.5875]  SE 0.0871  MDE(2.8xSE) 0.2439  p 0.0005 ; S1-type E-V -4.8933
+[D3c donors not full-view] done in 245s ; test rows 47865 ; fallback (<20 donors) frames 3
+D3c donors not full-view primary Delta = RMSE(E) - RMSE(F): -1.8908 m  95% CI [-2.0584, -1.6998]  SE 0.0926  MDE(2.8xSE) 0.2593  p 0.0005 ; S1-type E-V -5.2372
+  D3 hidden-count mean: main 2.089 ; seed2 2.102 ; 5 m 2.162 ; not-full-view donors 2.297
+
+== D4 POSSESSION DEFINITION: sample restricted to frames where tracking possession.group agrees (LH only) ==
+[D4] done in 292s ; test rows 41085 ; fallback (<20 donors) frames 0
+D4 frames kept: 8217 of 9573
+D4 agree-only primary Delta = RMSE(E) - RMSE(F): -1.8358 m  95% CI [-2.0102, -1.6372]  SE 0.0960  MDE(2.8xSE) 0.2689  p 0.0005 ; S1-type E-V -5.0789
+
+== D5 LEAVE-ONE-TEAM-OUT (LH only) ==
+D5 RMSE V: 6.6403 m
+D5 RMSE F: 3.5489 m
+D5 RMSE B: 5.4061 m
+D5 RMSE E: 1.7961 m
+D5 E-F: -1.7528 m  95% CI (team bootstrap) [-1.9168, -1.5743]
+D5 E-V: -4.8442 m  95% CI (team bootstrap) [-5.3150, -4.3538]
+D5 F-V: -3.0914 m  95% CI (team bootstrap) [-3.4524, -2.6904]
+D5 done in 204s
+
+== D1 VENDOR AGREEMENT (RMSD of LH vs the vendor-listed positions, real non-full-view frames, primary region) ==
+real non-full-view thinned primary-region frames: 34923 ; mean hidden (is_detected != 1) 2.93 ; lambda used 0.0001
+D1 RMSD(V, vendor) = 7.246 m [6.833, 7.637] ; mean (V - vendor) = +3.940 m
+D1 RMSD(F, vendor) = 4.769 m [4.595, 4.936] ; mean (F - vendor) = -1.036 m
+D1 RMSD(E, vendor) = 3.081 m [2.883, 3.272] ; mean (E - vendor) = -0.313 m
+D1 done in 165s
+
+figures not written (orientation goalkeeper is not the main run)
+
+TOTAL RUNTIME 2324s

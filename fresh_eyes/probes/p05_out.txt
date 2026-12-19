@@ -1,0 +1,44 @@
+mid inplay_share(phases) poss_group_share share_of_possframes_in_phases share_of_inplay_without_possgroup
+1874553 0.545 0.546 0.959 0.040
+1886347 0.544 0.544 0.968 0.033
+1899585 0.492 0.489 0.960 0.047
+1925299 0.584 0.581 0.966 0.041
+1927964 0.631 0.633 0.975 0.021
+1953632 0.555 0.563 0.965 0.022
+1959846 0.512 0.531 0.944 0.020
+1986691 0.537 0.543 0.963 0.027
+1996435 0.560 0.566 0.964 0.026
+1996436 0.451 0.458 0.948 0.038
+2006229 0.551 0.548 0.966 0.040
+2006363 0.553 0.556 0.971 0.024
+2007448 0.505 0.511 0.949 0.040
+2007721 0.583 0.592 0.963 0.022
+2010085 0.552 0.559 0.967 0.021
+2011166 0.459 0.466 0.950 0.035
+2013725 0.550 0.559 0.946 0.038
+2015213 0.509 0.523 0.946 0.029
+2016236 0.545 0.552 0.956 0.032
+2017461 0.491 0.494 0.959 0.036
+
+state,role: n on-pitch player-frames, listed share, detected share
+('ball', 'inplay') frames 633035 ball xy share 0.983 detected share 0.929
+('ball', 'outofplay') frames 549209 ball xy share 0.467 detected share 0.212
+('inplay', 'ALL') 13926763 0.983 0.630
+('inplay', 'Center Forward') 1944104 0.983 0.666
+('inplay', 'Central Defender') 2705753 0.983 0.547
+('inplay', 'Full Back') 2530534 0.984 0.637
+('inplay', 'Midfield') 3071190 0.983 0.791
+('inplay', 'Other') 1266070 0.983 0.177
+('inplay', 'Wide Attacker') 2409112 0.983 0.721
+('outofplay', 'ALL') 12082286 0.467 0.182
+('outofplay', 'Center Forward') 1684906 0.472 0.193
+('outofplay', 'Central Defender') 2322862 0.465 0.159
+('outofplay', 'Full Back') 2204175 0.469 0.186
+('outofplay', 'Midfield') 2673934 0.461 0.214
+('outofplay', 'Other') 1098390 0.467 0.078
+('outofplay', 'Wide Attacker') 2098019 0.469 0.209
+
+IN-PLAY frames: distribution of # detected players simultaneously (all 22 on pitch):
+ mean detected 13.865945800785108  median 15  P(>=10 detected) 0.8754697607557245 P(<=5) 0.06399804118255704
+ listed (incl extrapolated) mean 21.630677608663028 P(listed==full on-pitch) None
+role label counts across player-matches {'Wide Attacker': 137, 'Full Back': 98, 'Central Defender': 100, 'Midfield': 144, 'Other': 40, 'Center Forward': 104}

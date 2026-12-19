@@ -1,0 +1,13 @@
+Re-detection jump (m) = |pos(first detected) - pos(last extrapolated)| by run length (frames=0.1s)
+(1, 10) n 2620 median 0.22 p75 0.34 p90 0.45 | mean speed implied by displacement across the gap (m/s): 2.87
+(11, 30) n 9103 median 0.21 p75 0.35 p90 0.48 | mean speed implied by displacement across the gap (m/s): 2.31
+(31, 100) n 18033 median 0.17 p75 0.30 p90 0.42 | mean speed implied by displacement across the gap (m/s): 1.74
+(101, 300) n 6065 median 0.21 p75 0.32 p90 0.44 | mean speed implied by displacement across the gap (m/s): 1.39
+(301, 10000) n 745 median 0.21 p75 0.35 p90 0.47 | mean speed implied by displacement across the gap (m/s): 0.54
+
+Mean speed (m/s) in extrapolated runs >=10s by seconds since loss:
+(0, 5) n 6903 mean 1.93
+(5, 15) n 6903 mean 1.97
+(15, 30) n 6903 mean 2.02
+(30, 60) n 6903 mean 1.97
+(60, 100) n 6903 mean 1.74

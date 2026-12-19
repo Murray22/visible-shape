@@ -1,0 +1,12 @@
+sample: 95801 full-view frames at 10 Hz (ball a < 2L/3) ; thinned (frame%10==0): 9576
+contiguous full-view runs: n=4065 ; seconds median 1.4 mean 2.4 p90 5.5 p99 13.0 max 38.1
+share of sample frames in runs >= 1 s: 0.929 ; >= 5 s: 0.425 ; >= 10 s: 0.147
+thinned sample spans 2466 distinct (match, team, phase) units and 3230 distinct runs
+
+Pairs of full-view frames exactly k seconds apart in the same team-match phase: 1s: 64317, 2s: 46331, 5s: 22870, 10s: 10311, 20s: 3274, 30s: 919
+
+AUTOCORRELATION (team-match demeaned) at lag seconds:     1s     2s     5s    10s    20s    30s
+LH      0.99   0.96   0.86   0.79   0.70   0.79   | N_eff/N (1 s thinning) = 0.02 -> N_eff ~ 204
+W       0.96   0.87   0.56   0.42   0.17   0.51   | N_eff/N (1 s thinning) = 0.04 -> N_eff ~ 358
+DP      0.95   0.84   0.58   0.42   0.40   0.43   | N_eff/N (1 s thinning) = 0.04 -> N_eff ~ 338
+AREA    0.97   0.90   0.68   0.56   0.48   0.65   | N_eff/N (1 s thinning) = 0.03 -> N_eff ~ 272

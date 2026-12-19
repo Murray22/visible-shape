@@ -1,0 +1,16 @@
+# HALF-TIME INFLUENCE (POST HOC), orientation phase, cache /home/steve_murray/.cache/wt-football-halftime/visible_shape_blind
+primary frames 9576, pairs 47880
+flagged truth frames present in this run: 16 of 16
+pairs built on them: 80
+## the flagged pairs
+  third (0 own, 1 middle): [15, 65]; hidden counts: [9, 7, 8, 6, 2, 10, 4, 8, 9, 4, 13]
+  real-mix weight: flagged mean 4.135 (max 26.107); all pairs mean 1.000; flagged share of total weight 0.0069 (share of pairs 0.0017)
+  V: flagged |error| median 0.95 m, max 39.90; all pairs median 0.00; flagged share of squared error: unweighted 0.007, real-mix 0.182
+  F: flagged |error| median 19.80 m, max 39.28; all pairs median 0.11; flagged share of squared error: unweighted 0.059, real-mix 0.384
+  B: flagged |error| median 22.74 m, max 32.77; all pairs median 3.53; flagged share of squared error: unweighted 0.034, real-mix 0.183
+  E: flagged |error| median 14.64 m, max 44.07; all pairs median 0.68; flagged share of squared error: unweighted 0.188, real-mix 0.760
+## RMSE and E - F, with and without the flagged pairs (E - F as point [95% match-bootstrap CI])
+  unweighted, all pairs: RMSE V 6.604 F 3.610 B 5.488 E 1.942; E-F -1.669 [-1.829, -1.517]
+  unweighted, without flagged: RMSE V 6.586 F 3.505 B 5.397 E 1.751; E-F -1.754 [-1.911, -1.578]
+  real mix, all pairs: RMSE V 6.280 F 4.330 B 5.989 E 3.633; E-F -0.697 [-1.590, -0.210]
+  real mix, without flagged: RMSE V 5.699 F 3.409 B 5.432 E 1.784; E-F -1.625 [-1.782, -1.430]

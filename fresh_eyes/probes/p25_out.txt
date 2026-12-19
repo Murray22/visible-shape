@@ -1,0 +1,50 @@
+DEFINITIONS: see module docstring (in play = phases half-open; defending = non-possessing team per phases_of_play; full view = 10 outfield on pitch, all detected, ball xy present)
+
+PER MATCH: mid | in-play defending frames | with >=9 outfield | with ==10 outfield | >=9 outfield all detected | FULL-VIEW (==10, all detected, ball xy) | full-view thinned to 1 per s (frame%10==0) | phases with >=1 full-view frame | phases with defending frames
+1874553 32756 32756 32756 5119 5119 517 166 423
+1886347 32014 32014 32014 6105 6105 610 180 449
+1899585 29681 29681 29681 3546 3546 353 108 438
+1925299 35718 35718 35718 5716 5716 573 164 483
+1927964 37161 37160 37160 8419 8419 842 208 426
+1953632 32799 32799 32799 8400 8400 834 187 418
+1959846 29799 29799 29799 3923 3923 392 161 468
+1986691 31632 31632 31632 6282 6282 625 177 420
+1996435 32175 32175 32175 10715 10715 1074 231 442
+1996436 27050 27050 27050 4971 4971 495 170 383
+2006229 32561 32561 32561 8992 8992 896 220 445
+2006363 32592 32592 32592 2604 2604 261 116 439
+2007448 29249 29249 29249 2939 2939 285 117 417
+2007721 33437 33437 33437 9962 9962 1001 229 430
+2010085 32459 32459 32459 2884 2884 295 132 423
+2011166 27127 27127 27127 1567 1567 157 87 441
+2013725 31140 31140 31140 3340 3340 335 129 481
+2015213 30396 30396 30396 2668 2668 265 132 490
+2016236 32615 32615 32615 1113 1113 110 86 485
+2017461 28610 28610 28610 2257 2257 225 125 433
+
+TOTAL: defending frames 630971 | >=9 outfield 630970 | ==10 outfield 630970 | >=9 all detected 101522 (p18 reported 15.8% of 613,179 = 96.9k with poss_group definition) | FULL-VIEW 101522 | thinned 10145
+share full-view of ==10 frames: 0.1609 ; of >=9 frames: 0.1609 ; of all defending frames: 0.1609
+per-match full-view share of ==10 frames: min 0.034 median 0.144 max 0.333 ; per-match full-view frames: min 1113 median 4447 max 10715 ; thinned per match: min 110 median 443 max 1074
+matches with >= 300 thinned full-view frames: 13 of 20 ; >= 100: 20 ; >= 30: 20
+phases (defending-team phases) with >=1 full-view frame: 3125 of 8834 (0.354)
+
+PER TEAM (13): team | matches | ==10 defending frames | full-view | share | thinned full-view | phases with >=1 full-view / all phases
+Adelaide United Football Club 3 45555 8295 0.182 836 220/637
+Auckland FC 7 103515 15807 0.153 1576 502/1513
+Brisbane Roar FC 3 48440 5961 0.123 591 219/672
+Central Coast Mariners Football Club 4 76143 13811 0.181 1379 381/930
+Macarthur FC 2 33800 7305 0.216 728 214/437
+Melbourne City FC 3 36653 8056 0.220 804 223/568
+Melbourne Victory Football Club 4 52378 4186 0.080 421 213/810
+Newcastle United Jets FC 1 18342 4322 0.236 432 115/238
+Perth Glory Football Club 2 36526 5801 0.159 578 153/463
+Sydney Football Club 2 30052 5994 0.199 596 163/446
+Wellington Phoenix FC 3 49616 6167 0.124 616 166/647
+Western Sydney Wanderers FC 2 34793 9111 0.262 916 249/459
+Western United 4 65157 6706 0.103 672 307/1014
+teams: 13 ; thinned full-view per team min 421 median 672 max 1576
+
+CROSS-CHECKS: canonical orientation vs listed goalkeeper (share of GK-listed defending frames where GK median canonical x > 0): 0.9989 of 620378
+phases_of_play possession team vs tracking possession.group (share agree where group known): 0.8374 of 612224
+tracking possession.group also names the same defending team: 0.8125 of all defending frames, 0.8616 of full-view frames
+defending frames with >10 outfield on pitch dropped: 0

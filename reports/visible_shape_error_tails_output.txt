@@ -1,0 +1,47 @@
+# VISIBLE_SHAPE error tails (POST HOC, descriptive), orientation exclude
+held-out (frame, camera view) pairs: 47800 ; with a defender hidden: 32836
+pooled RMSE V 6.576 m (reported 6.576)
+pooled RMSE F 3.521 m (reported 3.521)
+pooled RMSE B 5.397 m (reported 5.397)
+pooled RMSE E 1.756 m (reported 1.756)
+SELF-CHECK: reproduces the reported RMSEs: PASS
+
+## size of miss, all pairs (|predicted - true| line height, m)
+method | median | worst 10% beyond | worst 1% beyond | max | share > 5 m | share > 10 m
+V | 0.00 | 12.81 | 21.47 | 36.8 | 0.2506 | 0.1464
+F | 0.11 | 6.07 | 13.11 | 30.6 | 0.1308 | 0.0309
+B | 3.52 | 8.80 | 15.01 | 26.4 | 0.3304 | 0.0669
+E | 0.68 | 2.66 | 6.67 | 17.9 | 0.0240 | 0.0022
+
+## same, pairs with a defender hidden
+V | 2.21 | 14.87 | 22.34 | 36.8 | 0.3648 | 0.2131
+F | 1.33 | 7.45 | 13.90 | 30.6 | 0.1905 | 0.0450
+B | 3.95 | 9.54 | 15.78 | 26.4 | 0.3829 | 0.0849
+E | 1.01 | 3.23 | 7.35 | 17.9 | 0.0350 | 0.0032
+
+## estimator vs fill-in, pairs with a defender hidden
+estimator closer: 0.5377 ; tie (|diff| < 1 cm): 0.0044 ; fill-in closer: 0.4578
+estimator worse by > 2 m: 0.0422 ; fill-in worse by > 2 m: 0.2801
+
+## per held-out match (20): worst-10% miss, estimator vs fill-in, and share off by > 10 m
+match 0 | pairs 2495 | worst-10% E 2.37 F 4.71 | > 10 m E 0.0024 F 0.0253
+match 1 | pairs 2950 | worst-10% E 2.48 F 4.32 | > 10 m E 0.0024 F 0.0193
+match 2 | pairs 1720 | worst-10% E 2.38 F 5.26 | > 10 m E 0.0029 F 0.0174
+match 3 | pairs 2835 | worst-10% E 2.52 F 5.50 | > 10 m E 0.0032 F 0.0310
+match 4 | pairs 3800 | worst-10% E 3.17 F 7.66 | > 10 m E 0.0034 F 0.0466
+match 5 | pairs 3785 | worst-10% E 2.86 F 6.92 | > 10 m E 0.0029 F 0.0417
+match 6 | pairs 1870 | worst-10% E 2.26 F 6.48 | > 10 m E 0.0032 F 0.0406
+match 7 | pairs 2965 | worst-10% E 2.31 F 6.88 | > 10 m E 0.0010 F 0.0314
+match 8 | pairs 4950 | worst-10% E 2.95 F 6.75 | > 10 m E 0.0036 F 0.0366
+match 9 | pairs 2430 | worst-10% E 2.68 F 5.64 | > 10 m E 0.0029 F 0.0288
+match 10 | pairs 4040 | worst-10% E 2.73 F 6.57 | > 10 m E 0.0010 F 0.0408
+match 11 | pairs 1245 | worst-10% E 2.04 F 3.70 | > 10 m E 0.0032 F 0.0353
+match 12 | pairs 1400 | worst-10% E 2.15 F 3.15 | > 10 m E 0.0000 F 0.0164
+match 13 | pairs 4895 | worst-10% E 2.72 F 5.39 | > 10 m E 0.0014 F 0.0245
+match 14 | pairs 1420 | worst-10% E 2.76 F 3.85 | > 10 m E 0.0000 F 0.0197
+match 15 | pairs 770 | worst-10% E 2.29 F 2.18 | > 10 m E 0.0000 F 0.0117
+match 16 | pairs 1500 | worst-10% E 2.59 F 6.41 | > 10 m E 0.0020 F 0.0113
+match 17 | pairs 1120 | worst-10% E 2.34 F 7.35 | > 10 m E 0.0000 F 0.0312
+match 18 | pairs 535 | worst-10% E 1.73 F 3.91 | > 10 m E 0.0000 F 0.0206
+match 19 | pairs 1075 | worst-10% E 2.29 F 5.48 | > 10 m E 0.0019 F 0.0307
+matches where the estimator worst-10% miss is smaller: 19 of 20 ; > 10 m share no larger: 20 of 20

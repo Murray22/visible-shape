@@ -1,0 +1,16 @@
+# SKEPTIC CHECKS (POST HOC), LH only; sigma_LH 3.0371
+## 1 Placebo for E: shuffle visible players' positions across test pairs within the same (ball cell, hidden count) and ball-a bin of 3.0 m
+consistency: refit predictions equal the stored run (max abs diff 0.00e+00)
+RMSE LH  real: V 6.604 F 3.610 B 5.488 E 1.942 | placebo: V 8.473 F 5.769 E 5.280
+E_placebo minus F_real (RMSE, does the E gain over the real fill-in survive scrambled visible positions): +1.670 [+1.441, +1.877] SE 0.111 MDE 0.311 p 0.0005
+E_placebo minus E_real: +3.338 [+3.107, +3.516] SE 0.104 MDE 0.290 p 0.0005
+E_placebo minus B: -0.208 [-0.478, -0.021] SE 0.116 MDE 0.324 p 0.0200
+share of E's gain over F that remains under the placebo: -1.001 (gain real 1.669 m, gain placebo -1.670 m)
+  own third: RMSE F 1.804, E real 1.794, E placebo 4.023
+  middle third: RMSE F 4.295, E real 2.019, E placebo 5.861
+  hidden 0: RMSE F 0.000, E real 0.476, E placebo 5.054
+  hidden 1: RMSE F 0.992, E real 0.876, E placebo 5.291
+  hidden 2: RMSE F 2.129, E real 1.259, E placebo 5.228
+  hidden 3: RMSE F 3.767, E real 1.648, E placebo 5.401
+  hidden 4: RMSE F 5.385, E real 2.091, E placebo 5.215
+  hidden 5+: RMSE F 7.398, E real 4.263, E placebo 5.723

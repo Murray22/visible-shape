@@ -1,0 +1,18 @@
+polygon present share of in-play frames: mean 0.943
+visible polygon area m^2: median 2641 p10 1741 p90 4170  (pitch 7140 m^2) -> share of pitch median 0.37
+corr(ball x, polygon centre x) per match, mean: 0.941
+on-pitch listed player-frames in play: rows=outside/inside polygon, cols=extrapolated/detected
+[[2127512   83145]
+ [  72695 4364674]]
+P(detected | inside polygon) = 0.984 ; P(detected | outside polygon) = 0.038
+P(inside polygon | detected)=0.981 ; P(inside | extrapolated)=0.033
+
+distance to ball bin (m): n, P(detected), P(inside polygon)
+0 5 516819 0.984 0.999
+5 10 657479 0.977 0.988
+10 15 832439 0.940 0.945
+15 20 882488 0.856 0.855
+20 30 1627300 0.659 0.654
+30 40 1189762 0.423 0.414
+40 60 818638 0.222 0.212
+60 200 123101 0.008 0.009

@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1115; --panel: #14181e; --edge: #252c35; --text: #eef1f4; --muted: #9aa5b1; --faint: #6b7682;
+}
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.app { max-width: 1320px; margin: 0 auto; padding: 14px 20px 18px; }
+header h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
+header p { margin: 0 0 10px; color: var(--muted); max-width: 90ch; }
+.glass { background: rgba(20, 24, 30, 0.85); border: 1px solid var(--edge); border-radius: 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-end; padding: 10px 14px; margin-bottom: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.grow { flex: 1 1 240px; }
+.strat .row { margin-bottom: 6px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.dim { color: var(--muted); }
+.small { font-size: 13px; }
+select, .btn, .seg button { font: inherit; font-size: 14px; color: var(--text); background: #1b212a; border: 1px solid #343d49; border-radius: 8px; padding: 6px 10px; }
+select { max-width: 100%; }
+.btn { cursor: pointer; }
+.btn:hover:not(:disabled), .seg button:hover { background: #242c37; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.ghost { background: transparent; }
+.seg { display: flex; }
+.seg button { border-radius: 0; margin-left: -1px; padding: 6px 14px; cursor: pointer; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button[aria-pressed='true'] { background: #2f4d70; border-color: #5b8fc7; color: #fff; position: relative; z-index: 1; }
+input[type='range'] { width: 100%; accent-color: #5b8fc7; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+:focus-visible { outline: 2px solid #8ab8ee; outline-offset: 2px; }
+
+.main { display: grid; grid-template-columns: auto minmax(300px, 1fr); gap: 16px; align-items: start; }
+.pitch-wrap { min-width: 0; }
+.pitch-svg { display: block; height: min(calc(100vh - 215px), 940px); min-height: 460px; width: auto; max-width: 100%; border-radius: 10px; }
+.cap { margin: 4px 2px 0; font-size: 12px; color: var(--faint); }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel { padding: 12px 14px; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.panel p { margin: 0 0 8px; }
+.panel ul { margin: 0; padding-left: 18px; }
+.panel li { margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--edge); text-align: left; vertical-align: middle; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+tbody th { font-weight: 500; display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; align-items: center; }
+tbody th small { grid-column: 2; color: var(--muted); font-size: 12px; font-weight: 400; }
+.swatch { width: 30px; height: 8px; grid-row: 1; }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+/* pitch drawing */
+.camera { fill: rgba(255, 255, 255, 0.10); stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.25; }
+.pl.vis { fill: #c5cdd6; stroke: #0b0e12; stroke-width: 0.25; }
+.pl.hid { fill: none; stroke: #c5cdd6; stroke-width: 0.3; stroke-dasharray: 0.7 0.5; }
+.fillspot { fill: #4da3ff; stroke: #0b0e12; stroke-width: 0.2; }
+.connector { stroke: #4da3ff; stroke-width: 0.18; opacity: 0.9; }
+.ball { fill: #f2d45c; stroke: #0b0e12; stroke-width: 0.25; }
+.role { font-size: 1.5px; fill: #eef1f4; paint-order: stroke; stroke: #0b0e12; stroke-width: 0.35px; pointer-events: none; }
+
+footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 13px; }
+footer p { margin: 0 0 2px; }
+.notice { padding: 24px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .pitch-wrap { display: flex; flex-direction: column; align-items: center; }
+  .pitch-svg { height: min(calc(100vh - 360px), 1000px); min-height: 520px; }
+  .app { padding: 12px 14px; }
+}

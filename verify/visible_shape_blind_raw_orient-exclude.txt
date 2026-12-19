@@ -1,0 +1,187 @@
+# extraction took 28s
+# VISIBLE_SHAPE blind verification: raw output
+# orientation: exclude (spec flaw note 2026-11-18)
+matches 20
+pitch lengths [104.0, 105.0, 106.0]
+## sample chain and anchor check
+step 1 in-play defending frames: 630230 (expected 630971, rel diff -0.117%)
+step 2 exactly 10 outfield defenders: 630229 (expected 630970, rel diff -0.117%)
+step 3 full view: 101367 (expected 101522, rel diff -0.153%)
+step 4 thinned (frame%10==0): 10129 (expected 10145, rel diff -0.158%)
+step 5 primary region ball a < 2L/3: 9560 (expected 9576, rel diff -0.167%)
+dropped at step 2: 1
+donor pool (thinned in-play defending, ball xy, complete polygon): all regions 59401; of which ok10 59401; ball a<2L/3 only 43231; expected 59461
+anchor check pass: True
+acronyms 18: ['AM', 'CB', 'CF', 'DM', 'LB', 'LCB', 'LDM', 'LF', 'LM', 'LW', 'LWB', 'RB', 'RCB', 'RDM', 'RF', 'RM', 'RW', 'RWB']; acronyms with >1 group: []
+primary frames 9560; matches 20; teams 13
+team-matches 40; frames per team-match 43 to 547
+frames per match 107 to 990; matches with <300 frames: 7
+frames per team (13 expected): {866: 782, 867: 566, 868: 399, 869: 532, 870: 1312, 871: 573, 1802: 581, 1803: 622, 1804: 685, 1805: 424, 2380: 716, 2902: 882, 4177: 1486}
+## sigma_M (between-team SD, unbalanced one-way ANOVA on team-match means)
+sigma LH: 3.0312  (anova; var_comp 9.1882; SD of 13 team means 3.8970; N team-matches 40); full-view mean 26.757 SD 11.561
+sigma W: 1.1780  (sd_team_means; var_comp -1.9786; SD of 13 team means 1.1780; N team-matches 40); full-view mean 33.546 SD 6.923
+sigma DP: 1.0961  (anova; var_comp 1.2014; SD of 13 team means 1.7085; N team-matches 40); full-view mean 21.989 SD 5.473
+sigma AREA: 23.6478  (anova; var_comp 559.2166; SD of 13 team means 58.0826; N team-matches 40); full-view mean 514.791 SD 200.838
+## masks: base candidates within 3.0 m (other matches only): median 297, p5 132, min 8; frames with <20: 3 of 9560 (0.031%)  [2s]
+# LOMO main run (4 measures)
+#   fold 1874553: test 499 train 9061 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 14s
+#   fold 1886347: test 590 train 8970 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=101,7,0 12s
+#   fold 1899585: test 344 train 9216 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=96,12,0 26s
+#   fold 1925299: test 567 train 8993 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 22s
+#   fold 1927964: test 760 train 8800 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=99,9,0 23s
+#   fold 1953632: test 757 train 8803 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=95,13,0 31s
+#   fold 1959846: test 374 train 9186 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 25s
+#   fold 1986691: test 593 train 8967 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 28s
+#   fold 1996435: test 990 train 8570 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 26s
+#   fold 1996436: test 486 train 9074 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=101,7,0 34s
+#   fold 2006229: test 808 train 8752 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=99,9,0 29s
+#   fold 2006363: test 249 train 9311 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 27s
+#   fold 2007448: test 280 train 9280 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 29s
+#   fold 2007721: test 979 train 8581 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=101,7,0 21s
+#   fold 2010085: test 284 train 9276 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=95,13,0 21s
+#   fold 2011166: test 154 train 9406 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=100,8,0 23s
+#   fold 2013725: test 300 train 9260 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 26s
+#   fold 2015213: test 224 train 9336 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 22s
+#   fold 2016236: test 107 train 9453 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 28s
+#   fold 2017461: test 215 train 9345 lam {'LH': 0.0001, 'W': 0.01, 'DP': 0.0001, 'AREA': 0.001} fb(cell_ok,acr,grp)=102,6,0 29s
+# fallback-to-20-nearest events during the LOMO run (frame,fold draws): 60
+## R1 stop-rule diagnostics
+M_full non-finite share on sample frames: LH 0.0000, W 0.0000, DP 0.0000, AREA 0.0000
+  (all method outputs finite unless listed above)
+share of test masks with too few visible players: LH (n_v<1) 0.0032, W (n_v<2) 0.0103, DP (n_v<2) 0.0103, AREA (n_v<3) 0.0263
+test pairs 47800; mean post-mask hidden 2.095; hidden distribution 0..10: [15028, 8841, 6929, 5896, 4333, 2551, 1768, 1198, 762, 342, 152]
+## PRIMARY: Delta = RMSE(E) - RMSE(F), LH, pooled held-out (frame, mask) pairs
+Delta = -1.758 [-1.923, -1.574] SE 0.090 MDE 0.251 p 0.0005
+Delta/sigma_LH = -0.5798 (sigma_LH 3.0312); CI/sigma [-0.6344, -0.5191]; material threshold -0.25*sigma = -0.7578
+verdict: detected (improvement) MATERIAL
+matches where RMSE(E) < RMSE(F): 20 of 20
+## descriptive error (bias, RMSE) by method, pooled held-out pairs; units m (AREA m2); x sigma in brackets; 95% CI by the match bootstrap
+-- LH (sigma 3.031)
+  V: bias +3.455 [+2.817,+4.059] (+1.140 sigma)  RMSE 6.583 [5.760,7.266] (2.172 sigma)
+  F: bias +0.126 [-0.043,+0.298] (+0.042 sigma)  RMSE 3.501 [3.232,3.733] (1.155 sigma)
+  B: bias +0.028 [-0.539,+0.572] (+0.009 sigma)  RMSE 5.397 [5.166,5.607] (1.780 sigma)
+  E: bias +0.006 [-0.135,+0.157] (+0.002 sigma)  RMSE 1.743 [1.634,1.834] (0.575 sigma)
+-- W (sigma 1.178)
+  V: bias -3.612 [-4.116,-3.081] (-3.066 sigma)  RMSE 7.563 [6.747,8.279] (6.420 sigma)
+  F: bias -0.927 [-1.174,-0.634] (-0.787 sigma)  RMSE 3.904 [3.724,4.082] (3.314 sigma)
+  B: bias -0.036 [-0.862,+0.855] (-0.030 sigma)  RMSE 5.878 [5.614,6.218] (4.990 sigma)
+  E: bias -0.012 [-0.280,+0.286] (-0.010 sigma)  RMSE 3.302 [3.133,3.483] (2.803 sigma)
+-- DP (sigma 1.096)
+  V: bias -4.538 [-4.932,-4.029] (-4.140 sigma)  RMSE 7.550 [6.971,7.999] (6.888 sigma)
+  F: bias -0.461 [-0.708,-0.181] (-0.420 sigma)  RMSE 5.212 [4.959,5.537] (4.755 sigma)
+  B: bias -0.004 [-0.436,+0.471] (-0.004 sigma)  RMSE 4.620 [4.481,4.758] (4.215 sigma)
+  E: bias -0.002 [-0.248,+0.259] (-0.002 sigma)  RMSE 2.742 [2.626,2.870] (2.502 sigma)
+-- AREA (sigma 23.648)
+  V: bias -173.075 [-194.609,-149.029] (-7.319 sigma)  RMSE 259.444 [230.760,282.961] (10.971 sigma)
+  F: bias -43.157 [-49.825,-33.993] (-1.825 sigma)  RMSE 141.892 [130.820,150.393] (6.000 sigma)
+  B: bias -0.647 [-18.796,+18.393] (-0.027 sigma)  RMSE 149.196 [141.380,156.395] (6.309 sigma)
+  E: bias -0.292 [-8.625,+8.871] (-0.012 sigma)  RMSE 87.925 [81.253,93.887] (3.718 sigma)
+## RMSE by post-mask hidden count (0,1,2,3,4,5+): pairs and RMSE of V,F,B,E
+-- LH
+  hidden 0: n 15028  V 0.000  F 0.000  B 4.259  E 0.456
+  hidden 1: n 8841  V 1.128  F 0.988  B 4.872  E 0.874
+  hidden 2: n 6929  V 2.880  F 2.105  B 5.394  E 1.247
+  hidden 3: n 5896  V 5.647  F 3.733  B 5.860  E 1.634
+  hidden 4: n 4333  V 9.063  F 5.412  B 6.195  E 2.104
+  hidden 5+: n 6773  V 14.677  F 7.058  B 7.078  E 3.638
+-- W
+  hidden 0: n 15028  V 0.000  F 0.000  B 5.740  E 0.680
+  hidden 1: n 8841  V 3.206  F 2.814  B 5.830  E 2.442
+  hidden 2: n 6929  V 4.506  F 3.817  B 5.886  E 3.255
+  hidden 3: n 5896  V 5.992  F 4.867  B 6.219  E 4.167
+  hidden 4: n 4333  V 8.150  F 5.494  B 5.928  E 4.659
+  hidden 5+: n 6773  V 17.195  F 6.510  B 5.896  E 5.322
+-- DP
+  hidden 0: n 15028  V 0.000  F 0.000  B 4.191  E 1.100
+  hidden 1: n 8841  V 4.919  F 5.215  B 4.555  E 2.869
+  hidden 2: n 6929  V 6.426  F 6.176  B 4.816  E 3.039
+  hidden 3: n 5896  V 7.568  F 6.689  B 4.955  E 3.077
+  hidden 4: n 4333  V 9.781  F 7.132  B 4.810  E 3.207
+  hidden 5+: n 6773  V 14.744  F 6.761  B 4.967  E 3.921
+-- AREA
+  hidden 0: n 15028  V 0.000  F 0.000  B 128.394  E 22.016
+  hidden 1: n 8841  V 103.740  F 88.552  B 136.157  E 53.096
+  hidden 2: n 6929  V 201.008  F 148.997  B 152.718  E 81.921
+  hidden 3: n 5896  V 292.262  F 195.326  B 172.250  E 103.733
+  hidden 4: n 4333  V 378.145  F 212.489  B 163.342  E 115.205
+  hidden 5+: n 6773  V 503.810  F 216.896  B 171.931  E 158.368
+## secondaries S1-S7 (RMSE differences, same draws)
+S1 LH RMSE(E)-RMSE(V) n=47800: -4.840 [-5.458, -4.098] SE 0.350 MDE 0.979 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S2 LH RMSE(E)-RMSE(B) n=47800: -3.654 [-3.812, -3.495] SE 0.080 MDE 0.224 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S3 W RMSE(E)-RMSE(V) n=47800: -4.260 [-4.907, -3.494] SE 0.365 MDE 1.023 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S4 DP RMSE(E)-RMSE(V) n=47800: -4.808 [-5.248, -4.253] SE 0.254 MDE 0.712 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S5 AREA RMSE(E)-RMSE(V) n=47800: -171.519 [-190.555, -148.730] SE 10.509 MDE 29.424 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S6 LH RMSE(E)-RMSE(F) n=17002: -2.962 [-3.140, -2.773] SE 0.094 MDE 0.262 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+S7 LH RMSE(F)-RMSE(V) n=47800: -3.083 [-3.557, -2.499] SE 0.270 MDE 0.755 p 0.0005  CI-verdict: detected (improvement) MATERIAL; BH reject: True
+## T1 transport check: simulated mean hidden on full-view targets vs observed mean hidden on real thinned in-play defending frames (ball xy, a<2L/3)
+observed frames 44439; overall mean hidden 2.299; share none hidden 0.215; >=3 hidden 0.386; >=5 0.124; >=7 0.045
+own third: simulated 1.302 (pairs 17050), observed 2.034 (frames 16441); diff -0.731 [-0.970, -0.504] -> LOWER BOUND label (point estimate rule)
+middle third: simulated 2.535 (pairs 30750), observed 2.455 (frames 27998); diff +0.080 [-0.387, +0.475] -> no flag (point estimate rule)
+## D2 heterogeneity
+own third: pairs 17050
+   primary E-F: -0.010 [-0.123, +0.101] SE 0.058 MDE 0.161 p 0.8650
+   S1 E-V: -0.853 [-1.096, -0.601] SE 0.128 MDE 0.358 p 0.0005
+   S7 F-V: -0.844 [-1.051, -0.621] SE 0.110 MDE 0.308 p 0.0005
+   RMSE V,F,B,E: V 2.294, F 1.451, B 3.728, E 1.441
+middle third: pairs 30750
+   primary E-F: -2.339 [-2.473, -2.197] SE 0.070 MDE 0.197 p 0.0005
+   S1 E-V: -6.138 [-6.641, -5.447] SE 0.309 MDE 0.866 p 0.0005
+   S7 F-V: -3.799 [-4.240, -3.189] SE 0.269 MDE 0.752 p 0.0005
+   RMSE V,F,B,E: V 8.028, F 4.229, B 6.129, E 1.890
+by hidden count (post-mask): primary E-F, S1 E-V, S7 F-V (point, CI)
+  hidden 0 (n 15028): E-F +0.456 [+0.415,+0.494]; E-V +0.456 [+0.415,+0.494]; F-V +0.000 [+0.000,+0.000]
+  hidden 1 (n 8841): E-F -0.114 [-0.166,-0.066]; E-V -0.255 [-0.334,-0.167]; F-V -0.140 [-0.190,-0.085]
+  hidden 2 (n 6929): E-F -0.857 [-0.998,-0.696]; E-V -1.633 [-1.850,-1.385]; F-V -0.776 [-0.916,-0.633]
+  hidden 3 (n 5896): E-F -2.099 [-2.280,-1.918]; E-V -4.013 [-4.339,-3.636]; F-V -1.915 [-2.134,-1.644]
+  hidden 4 (n 4333): E-F -3.308 [-3.664,-2.895]; E-V -6.960 [-7.502,-6.250]; F-V -3.652 [-4.015,-3.183]
+  hidden 5+ (n 6773): E-F -3.419 [-3.634,-3.241]; E-V -11.038 [-11.677,-10.069]; F-V -7.619 [-8.201,-6.677]
+per-match primary delta (RMSE(E)-RMSE(F) within match): 1874553:-1.435, 1886347:-1.314, 1899585:-1.391, 1925299:-1.487, 1927964:-2.274, 1953632:-2.172, 1959846:-2.030, 1986691:-2.035, 1996435:-1.798, 1996436:-1.518, 2006229:-2.072, 2006363:-2.006, 2007448:-1.053, 2007721:-1.449, 2010085:-1.150, 2011166:-0.914, 2013725:-1.836, 2015213:-2.286, 2016236:-1.440, 2017461:-1.526
+drop-one-match range of primary: [-1.7905, -1.7058]; per dropped match: 1874553:-1.774, 1886347:-1.783, 1899585:-1.770, 1925299:-1.774, 1927964:-1.706, 1953632:-1.718, 1959846:-1.746, 1986691:-1.740, 1996435:-1.754, 1996436:-1.770, 2006229:-1.727, 2006363:-1.752, 2007448:-1.775, 2007721:-1.791, 2010085:-1.774, 2011166:-1.769, 2013725:-1.755, 2015213:-1.745, 2016236:-1.761, 2017461:-1.763
+## D6 chosen lambda per fold (match id: LH, W, DP, AREA)
+  1874553: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1886347: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1899585: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1925299: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1927964: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1953632: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1959846: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1986691: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1996435: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  1996436: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2006229: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2006363: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2007448: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2007721: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2010085: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2011166: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2013725: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2015213: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2016236: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  2017461: LH 0.0001, W 0.01, DP 0.0001, AREA 0.001
+  LH lambda counts: {0.0001: 20, 0.001: 0, 0.01: 0, 0.1: 0}
+  W lambda counts: {0.0001: 0, 0.001: 0, 0.01: 20, 0.1: 0}
+  DP lambda counts: {0.0001: 20, 0.001: 0, 0.01: 0, 0.1: 0}
+  AREA lambda counts: {0.0001: 0, 0.001: 20, 0.01: 0, 0.1: 0}
+## D1 vendor agreement (not accuracy)
+D1 fit on all 20 matches (tag 0): lambda {'LH': 0.0001}
+D1 frames: 34879
+D1 hidden count mean 2.929; none hidden 0.000
+  RMSD vs vendor LH, V: 7.249 [6.835, 7.639]  mean diff (method - vendor) +3.946 [+3.587,+4.284]
+  RMSD vs vendor LH, F: 4.772 [4.598, 4.938]  mean diff (method - vendor) -1.037 [-1.254,-0.858]
+  RMSD vs vendor LH, E: 3.088 [2.889, 3.282]  mean diff (method - vendor) -0.313 [-0.505,-0.121]
+  by hidden count (RMSD V,F,E): 1: n 9612 1.221,1.118,0.999; 2: n 8128 3.228,2.764,1.382; 3: n 6800 6.279,4.778,1.723; 4: n 4832 9.722,6.610,2.241; 5: n 2348 12.230,7.066,3.209; 6: n 1156 15.751,7.702,5.141; 7: n 570 17.133,9.329,7.113
+## D3 mask sensitivity (LH-only LOMO reruns)
+(a) mask seed 20261010: base candidates median 297, p5 132, frames with <20 (own match excluded only): 3
+   primary Delta E-F: -1.748 [-1.918, -1.558] SE 0.093 MDE 0.261 p 0.0005  -> detected (improvement) MATERIAL; RMSE V 6.600 F 3.514 E 1.765; S1 E-V -4.835 [-5.448, -4.095] SE 0.349 MDE 0.977 p 0.0005; mean hidden 2.113; fallbacks 60
+(b) radius 5 m: base candidates median 808, p5 371, frames with <20 (own match excluded only): 0
+   primary Delta E-F: -1.777 [-1.947, -1.591] SE 0.091 MDE 0.256 p 0.0005  -> detected (improvement) MATERIAL; RMSE V 6.682 F 3.567 E 1.790; S1 E-V -4.892 [-5.509, -4.146] SE 0.351 MDE 0.984 p 0.0005; mean hidden 2.152; fallbacks 0
+(c) donors not full-view: base candidates median 225, p5 100, frames with <20 (own match excluded only): 3
+   primary Delta E-F: -1.894 [-2.078, -1.696] SE 0.099 MDE 0.277 p 0.0005  -> detected (improvement) MATERIAL; RMSE V 7.044 F 3.720 E 1.826; S1 E-V -5.218 [-5.878, -4.410] SE 0.377 MDE 1.055 p 0.0005; mean hidden 2.312; fallbacks 62
+## D4 possession definition: frames where tracking possession.group also names the same defending team
+frames kept 8213 of 9560 (85.9%)
+D4 primary Delta E-F: -1.850 [-2.026, -1.644] SE 0.099 MDE 0.277 p 0.0005  -> detected (improvement) MATERIAL; RMSE V 6.842 F 3.573 E 1.723; pairs 41065
+## D5 leave-one-team-out (LH only; team-cluster bootstrap, 13 teams)
+D5 primary Delta E-F: -1.756 [-1.915, -1.583] SE 0.085 MDE 0.238 p 0.0005  -> detected (improvement) MATERIAL; RMSE V 6.638 F 3.548 E 1.793; pairs 47800
+D5 train frames per fold: 866:7964, 867:8302, 868:8568, 869:8270, 870:7291, 871:8713, 1802:8214, 1803:8555, 1804:8266, 1805:8970, 2380:7711, 2902:8207, 4177:6129
+D5 lambdas: 866:0.0001, 867:0.0001, 868:0.0001, 869:0.0001, 870:0.0001, 871:0.0001, 1802:0.0001, 1803:0.0001, 1804:0.0001, 1805:0.0001, 2380:0.0001, 2902:0.0001, 4177:0.0001
+# total 1234s

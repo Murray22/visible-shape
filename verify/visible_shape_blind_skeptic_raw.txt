@@ -1,0 +1,43 @@
+# SKEPTIC CHECKS (POST HOC), LH only; sigma_LH 3.0371
+## 1 Placebo for E: shuffle visible players' positions across test pairs within the same (ball cell, hidden count)
+/home/steve_murray/projects/analytics-cup-football/verify/visible_shape_blind.py:428: RuntimeWarning: Mean of empty slice
+  vm = np.where(nofix, F.ba[fi], np.nanmean(np.where(vis, A, np.nan), axis=1))
+/home/steve_murray/projects/analytics-cup-football/verify/visible_shape_blind.py:429: RuntimeWarning: All-NaN slice encountered
+  vmin = np.where(nofix, F.ba[fi], np.nanmin(np.where(vis, A, np.nan), axis=1))
+/home/steve_murray/projects/analytics-cup-football/verify/visible_shape_blind.py:430: RuntimeWarning: All-NaN slice encountered
+  vmax = np.where(nofix, F.ba[fi], np.nanmax(np.where(vis, A, np.nan), axis=1))
+consistency: refit predictions equal the stored run (max abs diff 0.00e+00)
+RMSE LH  real: V 6.604 F 3.610 B 5.488 E 1.942 | placebo: V 12.270 F 9.388 E 10.127
+E_placebo minus F_real (RMSE, does the E gain over the real fill-in survive scrambled visible positions): +6.517 [+6.287, +6.751] SE 0.119 MDE 0.334 p 0.0005
+E_placebo minus E_real: +8.186 [+7.926, +8.447] SE 0.130 MDE 0.363 p 0.0005
+E_placebo minus B: +4.639 [+4.382, +4.906] SE 0.136 MDE 0.381 p 0.0005
+share of E's gain over F that remains under the placebo: -3.906 (gain real 1.669 m, gain placebo -6.517 m)
+  own third: RMSE F 1.804, E real 1.794, E placebo 7.634
+  middle third: RMSE F 4.295, E real 2.019, E placebo 11.273
+  hidden 0: RMSE F 0.000, E real 0.476, E placebo 9.778
+  hidden 1: RMSE F 0.992, E real 0.876, E placebo 10.078
+  hidden 2: RMSE F 2.129, E real 1.259, E placebo 10.196
+  hidden 3: RMSE F 3.767, E real 1.648, E placebo 10.365
+  hidden 4: RMSE F 5.385, E real 2.091, E placebo 10.657
+  hidden 5+: RMSE F 7.398, E real 4.263, E placebo 10.322
+## 2 Team-level usefulness: per team-match mean LH over masked test frames vs the true full-view mean (40 team-matches)
+  V: team-match RMSE 3.339 m, bias +3.070, RMSE after removing bias 1.312, correlation with truth 0.982, SD of estimates 5.560
+  F: team-match RMSE 0.783 m, bias -0.081, RMSE after removing bias 0.778, correlation with truth 0.990, SD of estimates 4.182
+  B: team-match RMSE 1.615 m, bias -0.541, RMSE after removing bias 1.522, correlation with truth 0.944, SD of estimates 4.197
+  E: team-match RMSE 0.419 m, bias -0.069, RMSE after removing bias 0.413, correlation with truth 0.996, SD of estimates 4.605
+  truth: SD across team-matches 4.646 m; between-team SD sigma_LH 3.037 m (variance component)
+  13 team means, V: RMSE 3.456, correlation 0.985 (truth SD across teams 3.731)
+  13 team means, F: RMSE 0.559, correlation 0.995 (truth SD across teams 3.731)
+  13 team means, E: RMSE 0.317, correlation 0.996 (truth SD across teams 3.731)
+## 3 Realistic hidden-count mix: reweight pairs to the observed hidden-count distribution on real thinned in-play defending frames (ball xy, a<2L/3), by depth third
+  observed share of hidden>=1: 0.785; simulated 0.685; reweighted simulated 0.785
+  observed mean hidden 2.301; simulated 2.102; reweighted 2.301
+  joint (third, hidden) reweighting, pooled: RMSE V 6.280 F 4.330 B 5.989 E 3.633; E-F -0.697 [-1.590, -0.210] SE 0.357 MDE 1.000 p 0.0030; E-V -2.648 [-3.791, -2.023] SE 0.455 MDE 1.274 p 0.0005
+  within-third reweighting, own third: RMSE V 5.062 F 4.619 B 5.563 E 5.339; E-F +0.720 [-0.134, +1.330] SE 0.378 MDE 1.058 p 0.1820; E-V +0.277 [-1.082, +0.922] SE 0.506 MDE 1.418 p 0.5600
+  within-third reweighting, middle third: RMSE V 6.896 F 4.150 B 6.226 E 2.052; E-F -2.098 [-2.264, -1.909] SE 0.091 MDE 0.255 p 0.0005; E-V -4.844 [-5.292, -4.301] SE 0.252 MDE 0.706 p 0.0005
+  unweighted for reference: RMSE V 6.604 F 3.610 E 1.942
+## 4 E against F by whether any defender is hidden (post-mask)
+  >=1 hidden (n 32812): RMSE F 4.361, E 2.323; E-F -2.038 [-2.205, -1.884] SE 0.082 MDE 0.230 p 0.0005
+  none hidden (n 15068): RMSE F 0.000, E 0.476; E-F +0.476 [+0.434, +0.516] SE 0.021 MDE 0.060 p 0.0005
+## 5 Drop-one-team range of the primary Delta (E-F, pooled RMSE, point estimates)
+  range [-1.7160, -1.6138] (full -1.6686); 866:-1.716, 867:-1.673, 868:-1.682, 869:-1.655, 870:-1.696, 871:-1.682, 1802:-1.686, 1803:-1.637, 1804:-1.661, 1805:-1.691, 2380:-1.660, 2902:-1.638, 4177:-1.614

@@ -1,0 +1,4 @@
+targeted=False line_break=False n=  3462 release-minus-peak (s): median 1.10 p25 0.30 p75 2.10  share peak at/after release-0.5s: 0.326
+targeted=False line_break=True  n=  3242 release-minus-peak (s): median 0.50 p25 0.00 p75 1.20  share peak at/after release-0.5s: 0.527
+targeted=True  line_break=False n=  1344 release-minus-peak (s): median 0.00 p25 0.00 p75 0.00  share peak at/after release-0.5s: 1.000
+targeted=True  line_break=True  n=  1319 release-minus-peak (s): median 0.00 p25 0.00 p75 0.00  share peak at/after release-0.5s: 1.000
